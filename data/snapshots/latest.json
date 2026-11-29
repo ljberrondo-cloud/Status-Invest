@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-28",
-  "generated_at": "2026-11-28T22:23:06.309Z",
-  "total": 395488.31,
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T22:26:49.634Z",
+  "total": 395475.57,
   "invested": 446701.56,
-  "day_change": 1822.41,
+  "day_change": 2122.45,
   "by_class": {
     "fondos": 100270.38,
     "tesouro": 92365.96,
     "fiis": 83317.92,
     "otros": 33182.36,
-    "cripto": 27148.91,
+    "cripto": 27136.17,
     "etfs": 22018.01,
     "acciones": 20938.83,
     "renta_fija": 16245.94
@@ -47,7 +47,7 @@
       "price": 90.25,
       "previousClose": 85.5,
       "changePct": 5.56,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -65,7 +65,7 @@
       "price": 103.9,
       "previousClose": 103.75,
       "changePct": 0.14,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -74,7 +74,7 @@
       "price": 91.7,
       "previousClose": 89.67,
       "changePct": 2.26,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -92,7 +92,7 @@
       "price": 8.96,
       "previousClose": 8.69,
       "changePct": 3.11,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -101,16 +101,16 @@
       "price": 61.99,
       "previousClose": 60.86,
       "changePct": 1.86,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
     "BTC": {
       "ticker": "BTC",
-      "price": 329579,
-      "previousClose": 331855.49193508655,
-      "changePct": -0.6859889290401807,
-      "asOf": "2026-11-28T22:22:39.000Z",
+      "price": 330491,
+      "previousClose": 329611.51021205104,
+      "changePct": 0.266826175876925,
+      "asOf": "2026-11-29T22:26:31.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -119,16 +119,16 @@
       "price": 6,
       "previousClose": 5.73,
       "changePct": 4.71,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
     "ETH": {
       "ticker": "ETH",
-      "price": 9133.16,
-      "previousClose": 9212.71411849624,
-      "changePct": -0.8635253137457212,
-      "asOf": "2026-11-28T22:22:39.000Z",
+      "price": 9115.53,
+      "previousClose": 9134.28277909843,
+      "changePct": -0.20530105703909848,
+      "asOf": "2026-11-29T22:26:31.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -137,7 +137,7 @@
       "price": 458.01,
       "previousClose": 462.13,
       "changePct": -0.89,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -146,16 +146,16 @@
       "price": 109.69,
       "previousClose": 111,
       "changePct": -1.18,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
     "SOL": {
       "ticker": "SOL",
-      "price": 391.14,
-      "previousClose": 397.39790448843536,
-      "changePct": -1.5747200520574076,
-      "asOf": "2026-11-28T22:22:39.000Z",
+      "price": 391.58,
+      "previousClose": 391.270044012009,
+      "changePct": 0.0792179193716969,
+      "asOf": "2026-11-29T22:26:31.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -164,7 +164,7 @@
       "price": 92,
       "previousClose": 94.13,
       "changePct": -2.26,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -173,7 +173,7 @@
       "price": 61.93,
       "previousClose": 62.45,
       "changePct": -0.83,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -182,7 +182,7 @@
       "price": 33.7,
       "previousClose": 31.55,
       "changePct": 6.81,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -191,7 +191,7 @@
       "price": 97.8,
       "previousClose": 96.5,
       "changePct": 1.35,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -200,7 +200,7 @@
       "price": 146.3,
       "previousClose": 144.97,
       "changePct": 0.92,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -209,16 +209,16 @@
       "price": 89,
       "previousClose": 87.92,
       "changePct": 1.23,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
     "DOGE": {
       "ticker": "DOGE",
-      "price": 0.314729,
-      "previousClose": 0.3181593509492014,
-      "changePct": -1.0781864304686488,
-      "asOf": "2026-11-28T22:22:39.000Z",
+      "price": 0.316083,
+      "previousClose": 0.31499905269266787,
+      "changePct": 0.34411129115034206,
+      "asOf": "2026-11-29T22:26:31.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -227,7 +227,7 @@
       "price": 16.9,
       "previousClose": 16.54,
       "changePct": 2.18,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -236,7 +236,7 @@
       "price": 35,
       "previousClose": 36.05,
       "changePct": -2.91,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -245,7 +245,7 @@
       "price": 8.18,
       "previousClose": 8.14,
       "changePct": 0.49,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -254,7 +254,7 @@
       "price": 60.27,
       "previousClose": 59.04,
       "changePct": 2.08,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -263,7 +263,7 @@
       "price": 34.17,
       "previousClose": 35.2,
       "changePct": -2.93,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -272,7 +272,7 @@
       "price": 11.32,
       "previousClose": 11.29,
       "changePct": 0.27,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -281,7 +281,7 @@
       "price": 69,
       "previousClose": 65.5,
       "changePct": 5.34,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -290,7 +290,7 @@
       "price": 13.73,
       "previousClose": 13.49,
       "changePct": 1.78,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -299,7 +299,7 @@
       "price": 20.89,
       "previousClose": 21.15,
       "changePct": -1.23,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -308,7 +308,7 @@
       "price": 42.14,
       "previousClose": 43.19,
       "changePct": -2.43,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -317,7 +317,7 @@
       "price": 57.19,
       "previousClose": 58.73,
       "changePct": -2.62,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -326,7 +326,7 @@
       "price": 13.93,
       "previousClose": 13.86,
       "changePct": 0.51,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -335,7 +335,7 @@
       "price": 37.34,
       "previousClose": 37.56,
       "changePct": -0.59,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -344,25 +344,25 @@
       "price": 43.65,
       "previousClose": 43.06,
       "changePct": 1.37,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
     "AVAX": {
       "ticker": "AVAX",
-      "price": 35.79,
-      "previousClose": 36.543892411413395,
-      "changePct": -2.062977864881021,
-      "asOf": "2026-11-28T22:22:39.000Z",
+      "price": 35.18,
+      "previousClose": 35.807532894147606,
+      "changePct": -1.752516421621906,
+      "asOf": "2026-11-29T22:26:31.000Z",
       "source": "coingecko",
       "kind": "market"
     },
     "DOT": {
       "ticker": "DOT",
-      "price": 3.54,
-      "previousClose": 3.6868199615651878,
-      "changePct": -3.9822926830106824,
-      "asOf": "2026-11-28T22:22:39.000Z",
+      "price": 3.47,
+      "previousClose": 3.5423521896745256,
+      "changePct": -2.0424900122980985,
+      "asOf": "2026-11-29T22:26:31.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -371,7 +371,7 @@
       "price": 22.35,
       "previousClose": 21,
       "changePct": 6.43,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -380,7 +380,7 @@
       "price": 55.12,
       "previousClose": 53.59,
       "changePct": 2.86,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -389,7 +389,7 @@
       "price": 51.98,
       "previousClose": 54.87,
       "changePct": -5.27,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -398,7 +398,7 @@
       "price": 3.89,
       "previousClose": 3.74,
       "changePct": 4.01,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -407,7 +407,7 @@
       "price": 29.71,
       "previousClose": 30.47,
       "changePct": -2.49,
-      "asOf": "2026-11-28T05:25:12.000Z",
+      "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
       "kind": "market"
     }
@@ -425,7 +425,7 @@
       "label": "Selic",
       "unit": "% a.a.",
       "value": 13.75,
-      "date": "2026-11-28"
+      "date": "2026-11-29"
     },
     {
       "id": "ipca12m",
@@ -460,21 +460,21 @@
       "label": "Dólar blue",
       "value": 1695,
       "unit": "AR$",
-      "date": "2026-11-28"
+      "date": "2026-11-29"
     },
     {
       "id": "usdArsMep",
       "label": "Dólar MEP",
       "value": 1661.9,
       "unit": "AR$",
-      "date": "2026-11-28"
+      "date": "2026-11-29"
     },
     {
       "id": "brlArs",
       "label": "Real",
       "value": 288.9051,
       "unit": "AR$",
-      "date": "2026-11-28"
+      "date": "2026-11-29"
     },
     {
       "id": "cpiUs12m",
