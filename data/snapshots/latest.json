@@ -1,18 +1,18 @@
 {
-  "date": "2026-11-30",
-  "generated_at": "2026-11-30T22:47:42.655Z",
-  "total": 395772.27,
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T23:21:49.718Z",
+  "total": 396419.43,
   "invested": 446701.56,
-  "day_change": 347.6,
+  "day_change": -422.98,
   "by_class": {
     "fondos": 100270.38,
-    "tesouro": 92365.96,
+    "tesouro": 92631.76,
     "fiis": 83317.92,
     "otros": 33182.36,
-    "cripto": 27424.89,
+    "cripto": 27810.42,
     "etfs": 22018.01,
-    "acciones": 20938.55,
-    "renta_fija": 16254.19
+    "acciones": 20926.13,
+    "renta_fija": 16262.44
   },
   "quotes": {
     "PREVIDENCIA": {
@@ -26,10 +26,10 @@
     },
     "IPCA+2029": {
       "ticker": "IPCA+2029",
-      "price": 4012.67,
-      "previousClose": 3998.28,
-      "changePct": 0.35990475904638675,
-      "asOf": "2026-11-26T12:00:00-03:00",
+      "price": 4025.3,
+      "previousClose": 4049.41,
+      "changePct": -0.5953953785860081,
+      "asOf": "2026-11-30T12:00:00-03:00",
       "source": "tesouro",
       "kind": "market"
     },
@@ -53,10 +53,10 @@
     },
     "CDB-BTG": {
       "ticker": "CDB-BTG",
-      "price": 16254.18827631387,
-      "previousClose": 16245.937289683185,
-      "changePct": 0.05078800000000165,
-      "asOf": "2026-11-27T12:00:00-03:00",
+      "price": 16262.443453455644,
+      "previousClose": 16254.18827631387,
+      "changePct": 0.05078800000000294,
+      "asOf": "2026-11-30T12:00:00-03:00",
       "source": "bcb-cdi",
       "kind": "accrual"
     },
@@ -80,10 +80,10 @@
     },
     "SELIC2031": {
       "ticker": "SELIC2031",
-      "price": 20271.86,
-      "previousClose": 20262.76,
-      "changePct": 0.04490997277765805,
-      "asOf": "2026-11-26T12:00:00-03:00",
+      "price": 20290.34,
+      "previousClose": 20280.9,
+      "changePct": 0.04654625780906513,
+      "asOf": "2026-11-30T12:00:00-03:00",
       "source": "tesouro",
       "kind": "market"
     },
@@ -107,10 +107,10 @@
     },
     "BTC": {
       "ticker": "BTC",
-      "price": 328346,
-      "previousClose": 329866.31282619876,
-      "changePct": -0.4608875678068475,
-      "asOf": "2026-11-30T22:44:48.000Z",
+      "price": 333840,
+      "previousClose": 332324.596075554,
+      "changePct": 0.456001133332139,
+      "asOf": "2026-12-01T23:18:48.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -125,10 +125,10 @@
     },
     "ETH": {
       "ticker": "ETH",
-      "price": 9206.12,
-      "previousClose": 9098.738179943979,
-      "changePct": 1.180183646703,
-      "asOf": "2026-11-30T22:44:56.000Z",
+      "price": 9297.69,
+      "previousClose": 9303.557261478649,
+      "changePct": -0.06306471077404373,
+      "asOf": "2026-12-01T23:18:48.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -141,6 +141,15 @@
       "source": "brapi",
       "kind": "market"
     },
+    "SOL": {
+      "ticker": "SOL",
+      "price": 405.88,
+      "previousClose": 403.3948199754659,
+      "changePct": 0.616066419664298,
+      "asOf": "2026-12-01T23:18:48.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
     "SPYI11": {
       "ticker": "SPYI11",
       "price": 109.69,
@@ -148,15 +157,6 @@
       "changePct": -1.18,
       "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
-      "kind": "market"
-    },
-    "SOL": {
-      "ticker": "SOL",
-      "price": 399.06,
-      "previousClose": 391.08573038853785,
-      "changePct": 2.0390080721021917,
-      "asOf": "2026-11-30T22:44:56.000Z",
-      "source": "coingecko",
       "kind": "market"
     },
     "QQQI11": {
@@ -215,10 +215,10 @@
     },
     "DOGE": {
       "ticker": "DOGE",
-      "price": 0.327491,
-      "previousClose": 0.31510441817366497,
-      "changePct": 3.9309451445102725,
-      "asOf": "2026-11-30T22:44:48.000Z",
+      "price": 0.328619,
+      "previousClose": 0.3316408979585182,
+      "changePct": -0.9111958076100102,
+      "asOf": "2026-12-01T23:18:43.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -305,19 +305,19 @@
     },
     "VALE3": {
       "ticker": "VALE3",
-      "price": 57.6,
-      "previousClose": 57.19,
-      "changePct": 0.72,
-      "asOf": "2026-11-30T22:42:21.000Z",
+      "price": 57.09,
+      "previousClose": 57.6,
+      "changePct": -0.89,
+      "asOf": "2026-12-01T21:30:30.000Z",
       "source": "brapi",
       "kind": "market"
     },
     "PETR4": {
       "ticker": "PETR4",
-      "price": 41.83,
-      "previousClose": 42.14,
-      "changePct": -0.74,
-      "asOf": "2026-11-30T22:42:21.000Z",
+      "price": 41.79,
+      "previousClose": 41.83,
+      "changePct": -0.1,
+      "asOf": "2026-12-01T21:30:30.000Z",
       "source": "brapi",
       "kind": "market"
     },
@@ -348,21 +348,21 @@
       "source": "brapi",
       "kind": "market"
     },
-    "AVAX": {
-      "ticker": "AVAX",
-      "price": 36.24,
-      "previousClose": 35.04862925905354,
-      "changePct": 3.399193538043187,
-      "asOf": "2026-11-30T22:44:56.000Z",
+    "DOT": {
+      "ticker": "DOT",
+      "price": 3.74,
+      "previousClose": 3.698278278012242,
+      "changePct": 1.12813906502956,
+      "asOf": "2026-12-01T23:18:43.000Z",
       "source": "coingecko",
       "kind": "market"
     },
-    "DOT": {
-      "ticker": "DOT",
-      "price": 3.63,
-      "previousClose": 3.4614822092491377,
-      "changePct": 4.868370847048688,
-      "asOf": "2026-11-30T22:44:56.000Z",
+    "AVAX": {
+      "ticker": "AVAX",
+      "price": 36.4,
+      "previousClose": 36.77586526790062,
+      "changePct": -1.0220433024826396,
+      "asOf": "2026-12-01T23:18:56.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -418,14 +418,14 @@
       "label": "CDI",
       "unit": "% a.a.",
       "value": 13.65,
-      "date": "2026-11-27"
+      "date": "2026-11-30"
     },
     {
       "id": "selic",
       "label": "Selic",
       "unit": "% a.a.",
       "value": 13.75,
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     {
       "id": "ipca12m",
@@ -445,50 +445,36 @@
       "id": "usd",
       "label": "Dólar PTAX",
       "unit": "R$",
-      "value": 5.5501,
-      "date": "2026-11-30"
+      "value": 5.5686,
+      "date": "2026-12-01"
     },
     {
       "id": "usdArs",
       "label": "Dólar oficial",
-      "value": 1630,
+      "value": 1640,
       "unit": "AR$",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     {
       "id": "usdArsBlue",
       "label": "Dólar blue",
-      "value": 1680,
+      "value": 1665,
       "unit": "AR$",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     {
       "id": "usdArsMep",
       "label": "Dólar MEP",
-      "value": 1668.4,
+      "value": 1659.7,
       "unit": "AR$",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     {
       "id": "brlArs",
       "label": "Real",
-      "value": 289.3725,
+      "value": 289.6227,
       "unit": "AR$",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "ipcAr12m",
-      "label": "Argentina",
-      "value": 33.1,
-      "unit": "% 12m",
-      "date": "2026-10-01"
-    },
-    {
-      "id": "ipcArMes",
-      "label": "Argentina mês",
-      "value": 2.2,
-      "unit": "% mes",
-      "date": "2026-10-01"
+      "date": "2026-12-01"
     },
     {
       "id": "cpiUs12m",
@@ -501,6 +487,20 @@
       "id": "cpiUsMes",
       "label": "EUA mês",
       "value": 0.35,
+      "unit": "% mes",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "ipcAr12m",
+      "label": "Argentina",
+      "value": 33.1,
+      "unit": "% 12m",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "ipcArMes",
+      "label": "Argentina mês",
+      "value": 2.2,
       "unit": "% mes",
       "date": "2026-10-01"
     }
