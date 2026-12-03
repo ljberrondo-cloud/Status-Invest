@@ -1,7 +1,7 @@
 {
   "base_currency": "BRL",
   "positions_as_of": {
-    "conta-1": "2026-11-13",
+    "conta-1": "2026-12-03",
     "conta-2": "2026-11-19"
   },
   "assets": [
@@ -9,11 +9,11 @@
       "ticker": "PRIO3",
       "class": "acciones",
       "quantity": 70,
-      "avg_price": 45.13,
+      "avg_price": 45.3371,
       "accounts": {
         "conta-1": {
           "quantity": 25,
-          "invested": 957.25
+          "invested": 971.75
         },
         "conta-2": {
           "quantity": 45,
@@ -24,11 +24,12 @@
     {
       "ticker": "RANI3",
       "class": "acciones",
-      "quantity": 188,
-      "avg_price": 8.05,
+      "quantity": 189,
+      "avg_price": 8.23,
       "accounts": {
         "conta-1": {
-          "quantity": 188
+          "quantity": 189,
+          "invested": 1555.47
         }
       }
     },
@@ -36,11 +37,11 @@
       "ticker": "VIVT3",
       "class": "acciones",
       "quantity": 45,
-      "avg_price": 30.2458,
+      "avg_price": 29.9018,
       "accounts": {
         "conta-1": {
           "quantity": 43,
-          "invested": 1301.18
+          "invested": 1285.7
         },
         "conta-2": {
           "quantity": 2,
@@ -51,12 +52,12 @@
     {
       "ticker": "BBAS3",
       "class": "acciones",
-      "quantity": 96,
-      "avg_price": 20.7735,
+      "quantity": 111,
+      "avg_price": 20.4771,
       "accounts": {
         "conta-1": {
-          "quantity": 94,
-          "invested": 1951.44
+          "quantity": 109,
+          "invested": 2230.14
         },
         "conta-2": {
           "quantity": 2,
@@ -68,21 +69,23 @@
       "ticker": "PETR4",
       "class": "acciones",
       "quantity": 30,
-      "avg_price": 31.07,
+      "avg_price": 31.24,
       "accounts": {
         "conta-1": {
-          "quantity": 30
+          "quantity": 30,
+          "invested": 937.2
         }
       }
     },
     {
       "ticker": "TAEE3",
       "class": "acciones",
-      "quantity": 97,
-      "avg_price": 12.34,
+      "quantity": 98,
+      "avg_price": 12.71,
       "accounts": {
         "conta-1": {
-          "quantity": 97
+          "quantity": 98,
+          "invested": 1245.58
         }
       }
     },
@@ -90,11 +93,11 @@
       "ticker": "VALE3",
       "class": "acciones",
       "quantity": 22,
-      "avg_price": 58.3332,
+      "avg_price": 59.2305,
       "accounts": {
         "conta-1": {
           "quantity": 21,
-          "invested": 1204.56
+          "invested": 1224.3
         },
         "conta-2": {
           "quantity": 1,
@@ -106,11 +109,11 @@
       "ticker": "CMIG4",
       "class": "acciones",
       "quantity": 126,
-      "avg_price": 10.9081,
+      "avg_price": 11.1081,
       "accounts": {
         "conta-1": {
           "quantity": 120,
-          "invested": 1306.8
+          "invested": 1332.0
         },
         "conta-2": {
           "quantity": 6,
@@ -122,10 +125,11 @@
       "ticker": "BPAC11",
       "class": "acciones",
       "quantity": 24,
-      "avg_price": 54.32,
+      "avg_price": 55.16,
       "accounts": {
         "conta-1": {
-          "quantity": 24
+          "quantity": 24,
+          "invested": 1323.84
         }
       }
     },
@@ -133,10 +137,11 @@
       "ticker": "VBBR3",
       "class": "acciones",
       "quantity": 42,
-      "avg_price": 22.94,
+      "avg_price": 23.42,
       "accounts": {
         "conta-1": {
-          "quantity": 42
+          "quantity": 42,
+          "invested": 983.64
         }
       }
     },
@@ -144,21 +149,23 @@
       "ticker": "SANB3",
       "class": "acciones",
       "quantity": 85,
-      "avg_price": 15.31,
+      "avg_price": 15.54,
       "accounts": {
         "conta-1": {
-          "quantity": 85
+          "quantity": 85,
+          "invested": 1320.9
         }
       }
     },
     {
       "ticker": "PSSA3",
       "class": "acciones",
-      "quantity": 24,
-      "avg_price": 49.77,
+      "quantity": 35,
+      "avg_price": 48.93,
       "accounts": {
         "conta-1": {
-          "quantity": 24
+          "quantity": 35,
+          "invested": 1712.55
         }
       }
     },
@@ -166,10 +173,11 @@
       "ticker": "BBSE3",
       "class": "acciones",
       "quantity": 29,
-      "avg_price": 35.98,
+      "avg_price": 36.51,
       "accounts": {
         "conta-1": {
-          "quantity": 29
+          "quantity": 29,
+          "invested": 1058.79
         }
       }
     },
