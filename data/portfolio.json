@@ -336,32 +336,35 @@
       "ticker": "SPYI11",
       "class": "etfs",
       "quantity": 65,
-      "avg_price": 117.83,
+      "avg_price": 118.48,
       "accounts": {
         "conta-1": {
-          "quantity": 65
+          "quantity": 65,
+          "invested": 7701.2
         }
       }
     },
     {
       "ticker": "IVVB11",
       "class": "etfs",
-      "quantity": 16,
-      "avg_price": 384.84,
+      "quantity": 19,
+      "avg_price": 397.62,
       "accounts": {
         "conta-1": {
-          "quantity": 16
+          "quantity": 19,
+          "invested": 7554.78
         }
       }
     },
     {
       "ticker": "QQQI11",
       "class": "etfs",
-      "quantity": 68,
-      "avg_price": 100.04,
+      "quantity": 70,
+      "avg_price": 100.72,
       "accounts": {
         "conta-1": {
-          "quantity": 68
+          "quantity": 70,
+          "invested": 7050.4
         }
       }
     },
