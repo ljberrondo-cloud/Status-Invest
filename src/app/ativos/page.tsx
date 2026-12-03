@@ -97,6 +97,13 @@ export default function Activos() {
               <Icon name="download" className="h-4 w-4" strokeWidth={2} />
               Exportar PDF
             </Link>
+            <Link
+              href="/gerencial"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-sm font-medium text-ink shadow-[var(--shadow)] transition hover:border-line-strong hover:bg-surface-2"
+            >
+              <Icon name="doc" className="h-4 w-4" strokeWidth={2} />
+              Resumo gerencial
+            </Link>
           </div>
         }
         subtitle={

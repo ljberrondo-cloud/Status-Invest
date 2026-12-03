@@ -1,0 +1,762 @@
+{
+  "mes": "2026-12",
+  "dataBase": "2026-12-03",
+  "titulo": "Resumo gerencial · dezembro de 2026",
+  "sumario": [
+    "Temporada do 3T26 mista: PRIO, Vibra, Vivo, BTG e Cemig vieram fortes; Banco do Brasil, Santander e Vale decepcionaram. A carteira de ações está concentrada em empresas com alavancagem baixa ou moderada; os pontos fracos são o BB (inadimplência do agro) e a Taesa (4,7x dívida/EBITDA).",
+    "Juros seguem altos por mais tempo: o Focus de 30/11 projeta Selic de 13,75% no fim de 2026, 13% em 2027 e 11,25% em 2028, com IPCA de 2027 subindo há sete semanas (5,19%). Isso favorece Tesouro Selic, CDB e FIIs de papel (KNCR11) e pressiona FIIs de tijolo e construtoras.",
+    "FIIs de logística (HGLG11, BTLG11, VILG11) seguem com vacância baixa (0,5% a 3%) e dividendos estáveis. Os sinais de atenção estão em TGAR11 (dividendo caiu de R$ 0,70 para R$ 0,46), XPML11 (vacância subiu a 5,1% e dividendo de R$ 0,80, o menor em 43 meses) e RZTR11 (inadimplência de um arrendatário).",
+    "No exterior, novembro foi ruim para risco: S&P 500 −3,1%, Nasdaq −3,8%, Bitcoin com saída recorde de ETFs (~US$ 4,7 bi) e ouro ~27% abaixo do recorde de janeiro. O dólar subiu 2,3% no mês (R$ 5,57), o que amortece a queda dos ETFs em reais.",
+    "Ibovespa fechou novembro em 178.348 pontos (+6,2% no mês, +10,7% no ano): o melhor mês de 2026 para a bolsa local."
+  ],
+  "macro": {
+    "resumo": "O Banco Central mantém juros restritivos com inflação acima da meta e expectativas de 2027 subindo; o PIB de 2027 é projetado abaixo de 1%. É um cenário em que a renda fixa pós-fixada paga muito bem e o custo de oportunidade das ações e FIIs é alto. Bancos sofrem com inadimplência (BB, Santander), enquanto empresas pouco alavancadas e com receita dolarizada (PRIO, Vale, Suzano) ficam mais protegidas.",
+    "indicadores": [
+      {
+        "label": "Selic (fim do ano)",
+        "a2026": "13,75%",
+        "a2027": "13,00%",
+        "a2028": "11,25%"
+      },
+      {
+        "label": "IPCA",
+        "a2026": "~5,2%",
+        "a2027": "5,19%",
+        "a2028": "—"
+      },
+      {
+        "label": "PIB",
+        "a2026": "—",
+        "a2027": "0,90%",
+        "a2028": "—"
+      },
+      {
+        "label": "Dólar (R$)",
+        "a2026": "5,60",
+        "a2027": "—",
+        "a2028": "—"
+      }
+    ],
+    "nota": "Mediana do Boletim Focus de 30/11/2026, segundo a imprensa. Os campos com — não foram confirmados nas fontes desta edição.",
+    "fontes": [
+      {
+        "titulo": "Clube do Acionista: Focus vê inflação maior e PIB mais fraco em 2027",
+        "url": "https://acionista.com.br/focus-mercado-ve-inflacao-maior-e-pib-mais-fraco-em-2027/"
+      },
+      {
+        "titulo": "B3 Bora Investir: Ibovespa fecha novembro com +6,21%",
+        "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-e-fecha-novembro-com-valorizacao-de-621-dolar-vai-a-r-556/"
+      },
+      {
+        "titulo": "Forbes: mercado eleva projeção de inflação e Selic para 2027",
+        "url": "https://forbes.com.br/forbes-money/2026/11/mercado-eleva-projecao-de-inflacao-e-selic-para-2027/"
+      }
+    ]
+  },
+  "classes": {
+    "acciones": "13 ações na Conta 1 e 9 na Conta 2. A carteira mistura geradoras de caixa (PRIO, Vale, Petrobras, Vibra), elétricas (Cemig, Taesa, Energisa), bancos e seguradoras (BTG, BB, Santander, BB Seguridade, Porto) e posições pequenas na Conta 2. No 3T26 o lado de commodities e distribuição foi o destaque; o setor bancário tradicional foi o ponto fraco.",
+    "fiis": "11 FIIs, com peso maior em logística (HGLG11, BTLG11, VILG11), crédito imobiliário (KNCR11, KNIP11, MXRF11, HABT11) e shoppings (XPML11). Os fundos de papel atrelados ao CDI se beneficiam da Selic alta; os de tijolo têm vacância baixa, mas a cota sofre com o custo de oportunidade.",
+    "etfs": "Exposição ao exterior via S&P 500 (IVVB11), estratégias de renda com opções (SPYI11, QQQI11) e metais (GOLD11, SLVR11). Em novembro, a queda das bolsas americanas foi parcialmente compensada pela alta do dólar.",
+    "cripto": "Bitcoin, Ethereum, Solana e altcoins menores. Novembro teve saída recorde dos ETFs de bitcoin nos EUA; o preço está bem abaixo das máximas. É a parte mais volátil da carteira.",
+    "tesouro": "Tesouro IPCA+ 2029 (Conta 2), Tesouro Selic 2031 (Conta 1) e CDB BTG a 100% do CDI.",
+    "renta_fija": "CDB BTG a 100% do CDI.",
+    "fondos": "Previdência Zurich (multimercado crédito privado) e saldo do FGTS.",
+    "otros": "Saldo do FGTS, corrigido a 3% + TR ao ano mais distribuição de lucros."
+  },
+  "ativos": [
+    {
+      "tickers": [
+        "PRIO3"
+      ],
+      "setor": "Petróleo · exploração e produção",
+      "sinal": "positivo",
+      "tese": "Produtora independente de petróleo com o menor custo de extração do setor e crescimento por aquisição e desenvolvimento de campos maduros.",
+      "resultados": "3T26 com produção recorde de 191,6 mil barris/dia e lifting cost de US$ 7,90/bbl. EBITDA ajustado de cerca de US$ 1,07–1,09 bi e lucro de ~US$ 520 mi (+468% a/a).",
+      "alavancagem": "Dívida líquida de US$ 3,46 bi; dívida líquida/EBITDA caiu de 1,5x para 1,1x.",
+      "perspectivas": "Produção maior com Wahoo e Peregrino integrados deve manter a geração de caixa alta mesmo com Brent mais baixo. A empresa recomprou 6,1 milhões de ações no trimestre; dividendos devem aparecer à medida que a alavancagem caia abaixo de 1x.",
+      "riscos": "Preço do petróleo, licenças ambientais (Ibama) e execução de novos poços.",
+      "fontes": [
+        {
+          "titulo": "Genial: PRIO 3T26, hat-trick de novo",
+          "url": "https://analisa.genialinvestimentos.com.br/acoes/PRIO3/Prio-PRIO3--Resultado-3T26-Hat-Trick-de-novo/"
+        },
+        {
+          "titulo": "Times Brasil: PRIO lucra US$ 521 mi",
+          "url": "https://timesbrasil.com.br/brasil/prio-registra-lucro-de-us-521-milhoes-no-terceiro-trimestre-de-2026-alta-de-468-em-um-ano/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "PETR4"
+      ],
+      "setor": "Petróleo · integrada (estatal)",
+      "sinal": "neutro",
+      "tese": "Maior produtora do país, com pré-sal de baixo custo e dividendos altos, mas sujeita a decisões políticas.",
+      "resultados": "3T26 com lucro de R$ 39,8 bi (+21,5% a/a, −24% t/t) e EBITDA ajustado de R$ 85,8 bi (R$ 94,5 bi sem itens exclusivos). Guidance de produção de 2026 elevado para 3,3–3,4 milhões de boe/dia.",
+      "alavancagem": "Dívida líquida de US$ 57,8 bi; dívida líquida/EBITDA de 1,0x.",
+      "perspectivas": "Produção crescendo com novos FPSOs, mas investimentos maiores e um ano pós-eleitoral podem reduzir dividendos. Já aprovou R$ 15,3 bi (R$ 1,1873 por ação) a pagar em fevereiro e março de 2027.",
+      "riscos": "Interferência política na política de preços e de dividendos; queda do Brent.",
+      "fontes": [
+        {
+          "titulo": "Investidor10: Petrobras lucra R$ 39,8 bi",
+          "url": "https://investidor10.com.br/noticias/petrobras-petr4-lucra-de-r-39-8-bilhoes-no-3t26-salto-de-21-5-123814/"
+        },
+        {
+          "titulo": "Eu Quero Investir: Petrobras anuncia R$ 15,3 bi em dividendos",
+          "url": "https://euqueroinvestir.com/acoes/petrobras-registra-lucro-liquido-de-r-398-bilhoes-no-3t26-e-anuncia-r-153-bi-em-dividendos"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "VALE3"
+      ],
+      "setor": "Mineração · minério de ferro e metais básicos",
+      "sinal": "neutro",
+      "tese": "Maior produtora de minério de ferro de alta qualidade, com metais básicos (cobre e níquel) como opção de crescimento.",
+      "resultados": "3T26 fraco: lucro de US$ 1,255 bi (−53% a/a) e EBITDA ajustado de US$ 3,33 bi (−24%), com minério realizado a US$ 85,1/t. Metais básicos foram o destaque, com EBITDA de US$ 1,1 bi (+61%).",
+      "alavancagem": "Dívida líquida expandida de US$ 16,4 bi, acima do meio da faixa-alvo de US$ 10–20 bi. Acima de US$ 15 bi, a empresa sinaliza menos dividendos extraordinários.",
+      "perspectivas": "Minério pressionado pela desaceleração da construção na China; cobre é o motor de crescimento. Dividendos ordinários devem continuar, mas sem extraordinários enquanto a dívida não cair.",
+      "riscos": "Demanda chinesa, preço do minério e passivos de Mariana e Brumadinho.",
+      "fontes": [
+        {
+          "titulo": "Times Brasil: lucro da Vale cai 53%",
+          "url": "https://timesbrasil.com.br/empresas-e-negocios/lucro-da-vale-cai-53-no-3o-trimestre-para-us-13-bilhao/"
+        },
+        {
+          "titulo": "Eu Quero Investir: Vale 3T26",
+          "url": "https://euqueroinvestir.com/acoes/vale-vale3-lucro-cai-53-3t26-resultados"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "VBBR3"
+      ],
+      "setor": "Distribuição de combustíveis",
+      "sinal": "positivo",
+      "tese": "Maior distribuidora de combustíveis do país (Postos Petrobras), com geração de caixa forte e foco em desalavancagem.",
+      "resultados": "3T26 com EBITDA ajustado de R$ 4,3 bi (+137% a/a; R$ 3,66 bi recorrente) acima do consenso de R$ 3,8 bi, e lucro líquido de R$ 2,46 bi.",
+      "alavancagem": "Dívida líquida de R$ 14,4 bi (−R$ 1,7 bi no trimestre); alavancagem caiu de 1,3x para 1,0x. Custo médio da dívida de CDI + 0,10% e prazo de 5,5 anos.",
+      "perspectivas": "Margens de distribuição devem se normalizar a partir do pico, mas a dívida menor abre espaço para dividendos maiores. Combate à sonegação no setor favorece as grandes distribuidoras.",
+      "riscos": "Volatilidade das margens, concorrência informal e transição energética.",
+      "fontes": [
+        {
+          "titulo": "Cenário Energia: Vibra 3T26",
+          "url": "https://cenarioenergia.com.br/2026/11/05/vibra-ebitda-3t26-alavancagem-postos-petrobras-divida-liquida/"
+        },
+        {
+          "titulo": "Safra: Vibra 3T26",
+          "url": "https://oespecialista.safra.com.br/analise/vibra-energia-resultados-terceiro-trimestre-2026/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "BPAC11"
+      ],
+      "setor": "Banco de investimento",
+      "sinal": "positivo",
+      "tese": "Maior banco de investimento da América Latina, com receitas diversificadas e rentabilidade bem acima dos bancos de varejo.",
+      "resultados": "3T26 recorde: lucro ajustado de R$ 5,3 bi (+17% a/a) acima do consenso, receita de R$ 10,8 bi (+14%), ROAE ajustado de 26,4% e captação líquida de R$ 58 bi.",
+      "alavancagem": "Índice de Basileia de 16,3%. Aprovou recompra de até R$ 2 bi em ações.",
+      "perspectivas": "Crescimento sustentado por wealth management, crédito corporativo e banco digital. ROAE deve seguir acima de 25%, embora abaixo do pico de 28% de 2025.",
+      "riscos": "Valuation exigente e dependência de mercado de capitais ativo.",
+      "fontes": [
+        {
+          "titulo": "Seu Dinheiro: BTG 3T26",
+          "url": "https://www.seudinheiro.com/2026/empresas/btg-pactual-bpac11-lucra-bilhoes-e-rentabilidade-cai-no-3t26-o-que-esta-por-tras-da-maquina-de-resultados-do-banco-miql/"
+        },
+        {
+          "titulo": "Investidor10: BTG 3T26",
+          "url": "https://investidor10.com.br/noticias/lucro-do-btg-pactual-bpac11-bate-novo-recorde-mas-acoes-caem-na-b3-123853/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "BBAS3"
+      ],
+      "setor": "Banco · varejo e agronegócio (estatal)",
+      "sinal": "negativo",
+      "tese": "Era uma tese de dividendos e preço baixo; hoje é uma tese de recuperação, dependente da inadimplência do agro.",
+      "resultados": "3T26 muito fraco: lucro ajustado de ~R$ 1,3 bi (−66,5% a/a), ROE de 2,8%. Houve prejuízo antes de impostos de R$ 832 mi, compensado por R$ 3,1 bi de créditos tributários.",
+      "alavancagem": "Custo do crédito projetado de R$ 80–83 bi para 2026, puxado pela inadimplência do agronegócio.",
+      "perspectivas": "Guidance de lucro de 2026 cortado para R$ 9–11 bi, payout reduzido a 25% e sem dividendos intermediários em 2027. A recuperação depende da renegociação das dívidas do agro e de juros menores.",
+      "riscos": "Mais provisões, uso político do banco e piora do crédito rural.",
+      "fontes": [
+        {
+          "titulo": "Seu Dinheiro: BB 3T26, inadimplência desafia recuperação",
+          "url": "https://seudinheiro.com/2026/empresas/banco-do-brasil-bbas3-lucro-rentabilidade-roe-no-3t26-inadimplencia-ainda-desafia-recuperacao-do-banco-miql/"
+        },
+        {
+          "titulo": "Clube do Acionista: lucro ajustado do BB cai 66,5%",
+          "url": "https://acionista.com.br/banco-do-brasil-bbas3-lucro-ajustado-cai-665-no-3t26/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "SANB3"
+      ],
+      "setor": "Banco · varejo",
+      "sinal": "atencao",
+      "tese": "Banco de varejo grande com controlador estrangeiro; a OPA do Santander Espanha domina a tese no curto prazo.",
+      "resultados": "3T26 abaixo do esperado: lucro recorrente de R$ 2,9 bi (−28% a/a, ~7% abaixo do consenso) e ROAE de 11,9%, o menor desde 2023. Inadimplência acima de 90 dias subiu para 3,4%.",
+      "alavancagem": "Basileia de 15,1% e capital principal (CET1) de 10,9%. Carteira de crédito de R$ 721 bi (+4,7% a/a).",
+      "perspectivas": "A OPA do Santander Espanha deve ser concluída no 1º semestre de 2027, o que pode tirar a ação da bolsa. Rentabilidade deve seguir pressionada até a inadimplência recuar.",
+      "riscos": "Preço da OPA, inadimplência de pessoa física e perda de liquidez.",
+      "fontes": [
+        {
+          "titulo": "Brazil Journal: lucro do Santander cai 28%",
+          "url": "https://braziljournal.com/lucro-do-santander-cai-28-e-fica-abaixo-do-consenso-roe-vai-a-11-9"
+        },
+        {
+          "titulo": "Seu Dinheiro: Santander 3T26",
+          "url": "https://www.seudinheiro.com/2026/empresas/santander-sanb11-lucro-roe-rentabilidade-3t26-veja-os-destaques-do-balanco-miql/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "BBSE3"
+      ],
+      "setor": "Seguros e previdência",
+      "sinal": "neutro",
+      "tese": "Seguradora com canal exclusivo do Banco do Brasil, alto retorno e payout elevado.",
+      "resultados": "3T26 com lucro recorrente de R$ 2,43 bi (−5,1% a/a, +13% t/t), 8,6% acima do consenso. Nos nove meses, R$ 6,8 bi (estável). Resultado financeiro caiu 8,3%.",
+      "alavancagem": "Sem dívida relevante; o risco está na emissão de prêmios.",
+      "perspectivas": "A Brasilseg cortou a projeção de prêmios de 2026 para queda de 11% a 15%, ligada à menor concessão de crédito rural do BB. Dividendos devem seguir altos, mas sem crescimento.",
+      "riscos": "Dependência do BB e do crédito agrícola; renovação do acordo de distribuição.",
+      "fontes": [
+        {
+          "titulo": "Investidor10: BB Seguridade 3T26",
+          "url": "https://investidor10.com.br/noticias/lucro-da-bb-seguridade-bbse3-recua-5-1-no-3t26-para-r-2-43-bilhoes-123670/"
+        },
+        {
+          "titulo": "brapi: BB Seguridade corta projeção de prêmios",
+          "url": "https://brapi.dev/news/lucro-da-bb-seguridade-supera-consenso-mas-projecao-da-brasilseg-e-cortada-bde74fc3"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "PSSA3"
+      ],
+      "setor": "Seguros · auto, saúde e serviços financeiros",
+      "sinal": "neutro",
+      "tese": "Líder em seguro auto com negócios adjacentes (banco, saúde, consórcio) e boa disciplina de subscrição.",
+      "resultados": "3T26 com lucro contábil de R$ 839 mi (+0,9%), mas recorrente de R$ 713 mi (−14%). ROAE recorrente do grupo de 17,6% (−5,4 p.p.). Receitas de R$ 11 bi (+10%).",
+      "alavancagem": "Sem alavancagem financeira relevante.",
+      "perspectivas": "Crescimento de receita em torno de 10% ao ano, com margens do seguro auto normalizando. Selic alta ajuda o resultado financeiro.",
+      "riscos": "Sinistralidade de auto e saúde e competição em preços.",
+      "fontes": [
+        {
+          "titulo": "Visno Invest: Porto 3T26",
+          "url": "https://visnoinvest.com.br/news/16182/lucro-de-r-839-mi-porto-seguro-pssa3-divulga-resultado-do-3t26"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "VIVT3"
+      ],
+      "setor": "Telecomunicações",
+      "sinal": "positivo",
+      "tese": "Líder em telefonia móvel e fibra, com receita previsível e política de devolver 100% ou mais do lucro.",
+      "resultados": "3T26 acima do esperado: lucro de R$ 2,46 bi (+30,1%), receita de R$ 16,0 bi (+7,2%), EBITDA de R$ 7,14 bi (margem de 44,5%) e fluxo de caixa livre de R$ 2,43 bi.",
+      "alavancagem": "Baixa; a empresa distribui todo o caixa gerado.",
+      "perspectivas": "Crescimento de receita acima da inflação e distribuição de pelo menos 100% do lucro. Em 2026 serão R$ 7,3 bi aos acionistas, com JCP de R$ 325 mi pago em 15/12/2026.",
+      "riscos": "Regulação, competição em fibra e mudanças na tributação de JCP.",
+      "fontes": [
+        {
+          "titulo": "brapi: Vivo lucra R$ 2,456 bi",
+          "url": "https://brapi.dev/news/vivo-lucra-r-2-456-bi-no-3-tri-alta-de-30-c31aceec"
+        },
+        {
+          "titulo": "NeoFeed: salto de 30% no lucro da Vivo",
+          "url": "https://neofeed.com.br/negocios/na-vivo-salto-de-30-no-lucro-puxa-rali-na-b3/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "CMIG4"
+      ],
+      "setor": "Energia elétrica · geração, transmissão e distribuição",
+      "sinal": "neutro",
+      "tese": "Elétrica mineira integrada, com dividendos altos e potencial de privatização.",
+      "resultados": "3T26 com lucro de R$ 1,72 bi (+115%), mas inflado por R$ 1,07 bi de reversão de provisões. Receita de R$ 11,2 bi.",
+      "alavancagem": "Dívida líquida de R$ 19,7 bi; 2,43x o EBITDA.",
+      "perspectivas": "Investimento recorde na distribuição deve elevar a dívida e reduzir o payout. A privatização segue como opção, dependente da política estadual após as eleições.",
+      "riscos": "Interferência política, revisão tarifária e hidrologia.",
+      "fontes": [
+        {
+          "titulo": "Eu Quero Investir: Cemig 3T26",
+          "url": "https://euqueroinvestir.com/acoes/cemig-cmig4-lucro-3t26-resultados"
+        },
+        {
+          "titulo": "Diário do Comércio: lucro da Cemig no 3T26",
+          "url": "https://diariodocomercio.com.br/negocios/lucro-cemig-terceiro-trimestre-2026/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "TAEE3"
+      ],
+      "setor": "Energia elétrica · transmissão",
+      "sinal": "atencao",
+      "tese": "Transmissora com receita contratada e corrigida pela inflação; tese clássica de dividendos.",
+      "resultados": "3T26 com lucro regulatório de R$ 363,8 mi (+12,5%) e lucro IFRS de R$ 360,7 mi.",
+      "alavancagem": "Dívida líquida/EBITDA subiu de 4,2x para 4,7x após a compra de ativos de transmissão da Energisa (R$ 2,3 bi).",
+      "perspectivas": "A empresa prevê desalavancagem a partir de 2027, o que abre espaço para retomar dividendos maiores. Até lá, o payout tende a ficar contido.",
+      "riscos": "Alavancagem alta com Selic alta e reajustes de RAP abaixo da inflação.",
+      "fontes": [
+        {
+          "titulo": "Cenário Energia: Taesa 3T26",
+          "url": "https://cenarioenergia.com.br/2026/11/12/taesa-registra-lucro-liquido-regulatorio-de-r-3638-milhoes-no-3t26-alta-de-125-na-base-anual/"
+        },
+        {
+          "titulo": "Money Times: Taesa prevê desalavancagem a partir de 2027",
+          "url": "https://www.moneytimes.com.br/taesa-taee11-preve-desalavancagem-e-abre-espaco-para-novos-investimentos-a-partir-de-2027-lmrs/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "RANI3"
+      ],
+      "setor": "Papel e embalagens",
+      "sinal": "neutro",
+      "tese": "Fabricante de papel para embalagens e caixas de papelão, com margens boas e investimento em expansão.",
+      "resultados": "3T26 com receita de R$ 456,6 mi (+5,3%), EBITDA ajustado de R$ 152 mi (margem de 33,3%) e lucro de R$ 56,5 mi (+34,3%). Pagou dividendos intermediários de R$ 13,9 mi.",
+      "alavancagem": "Dívida líquida de R$ 991,5 mi; 1,89x o EBITDA.",
+      "perspectivas": "O projeto de expansão da máquina de papel deve elevar a capacidade e diluir custos fixos. Dividendos devem ficar modestos até o fim do ciclo de investimentos.",
+      "riscos": "Preço de aparas e celulose e demanda industrial fraca.",
+      "fontes": [
+        {
+          "titulo": "Investidor10: Irani lucra R$ 56,5 mi",
+          "url": "https://investidor10.com.br/noticias/irani-rani3-lucra-r-56-5-milhoes-no-terceiro-trimestre-alta-de-34-3-123610/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "SUZB3"
+      ],
+      "setor": "Celulose",
+      "sinal": "neutro",
+      "tese": "Maior produtora de celulose de eucalipto do mundo, com receita em dólar.",
+      "resultados": "3T26 com lucro de R$ 2,08 bi (+6%), ajudado por derivativos sem efeito caixa. EBITDA ajustado de R$ 5,7 bi, acima do 2T26.",
+      "alavancagem": "Dívida líquida/EBITDA de 3,7x em dólar (3,4x com a aquisição pro forma).",
+      "perspectivas": "A meta é voltar a menos de 2,5x de alavancagem nesse período. A posição é pequena (1 ação) e tem peso irrelevante.",
+      "fontes": [
+        {
+          "titulo": "CNN Brasil: Suzano 3T26",
+          "url": "https://www.cnnbrasil.com.br/agro/suzano-lucra-r-208-bi-no-3o-tri-de-2026-alta-de-6/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "CSNA3"
+      ],
+      "setor": "Siderurgia, mineração e cimento",
+      "sinal": "negativo",
+      "tese": "Conglomerado com siderurgia, mineração e cimento, com dívida muito alta.",
+      "resultados": "3T26 com prejuízo de R$ 1,25 bi; EBITDA ajustado de R$ 1,88 bi.",
+      "alavancagem": "Dívida líquida de R$ 44,9 bi; 4,23x o EBITDA (era 3,49x no 2T26).",
+      "perspectivas": "A venda da CSN Cimentos alivia, mas não resolve a dívida. Sem dividendos relevantes no horizonte. A posição é pequena (10 ações).",
+      "fontes": [
+        {
+          "titulo": "Eu Quero Investir: dívida da CSN chega a R$ 44,9 bi",
+          "url": "https://euqueroinvestir.com/acoes/csn-ve-divida-disparar-para-r-449-bi-e-alavancagem-atingir-423-vezes"
+        },
+        {
+          "titulo": "Capital Aberto: venda da CSN Cimentos",
+          "url": "https://capitalaberto.com.br/empresas/2026/11/venda-da-csn-cimentos-alivia-divida-mas-risco-persiste"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "CYRE3"
+      ],
+      "setor": "Incorporação imobiliária · média e alta renda",
+      "sinal": "neutro",
+      "tese": "Incorporadora líder em média e alta renda, com geração de caixa e dividendos consistentes.",
+      "resultados": "3T26 com lucro de R$ 481 mi (−21% a/a, +7% t/t) e receita de R$ 2,38 bi (+12%). Vendas caíram 14%, para R$ 2,1 bi.",
+      "alavancagem": "Historicamente baixa; um dado de 9,7x em um agregador não foi confirmado e parece errado.",
+      "perspectivas": "Selic alta por mais tempo pesa sobre as vendas de média renda. A locação de uma torre comercial pode destravar valor.",
+      "fontes": [
+        {
+          "titulo": "brapi: Cyrela 3T26",
+          "url": "https://brapi.dev/news/cyrela-lucra-r-481-mi-no-3t26-queda-de-21-com-vendas-1bff8080"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "ENGI11"
+      ],
+      "setor": "Energia elétrica · distribuição",
+      "sinal": "neutro",
+      "tese": "Grupo de distribuidoras em regiões de alto crescimento (Centro-Oeste e Norte).",
+      "resultados": "3T26 com lucro de R$ 951 mi (+47%) e EBITDA recorrente de R$ 2,4 bi (+17%).",
+      "alavancagem": "Dívida líquida/EBITDA (covenants) caiu de 3,1x para 2,95x com a venda de ativos de transmissão para a Taesa.",
+      "perspectivas": "Crescimento por revisão tarifária e consumo. A posição é pequena (1 unit).",
+      "fontes": [
+        {
+          "titulo": "Visno Invest: Energisa 3T26",
+          "url": "https://visnoinvest.com.br/news/16401/energisa-engi11-registra-lucro-liquido-de-r-951-mi-no-3t26"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "HGLG11"
+      ],
+      "setor": "FII de tijolo · logística",
+      "sinal": "positivo",
+      "tese": "Um dos maiores fundos de galpões logísticos do país, com portfólio diversificado e gestão Pátria.",
+      "resultados": "Dividendo de R$ 1,17 por cota referente a outubro, pago em 16/11/2026.",
+      "composicao": "Galpões logísticos e industriais em vários estados, com concentração em São Paulo e Goiás.",
+      "vacancia": "Vacância física de 2,7% e financeira de 3,0% (outubro). A gestão alerta que saídas de inquilinos em Goiânia e no HGLG Serra podem levar a vacância física a 3,6% a partir de janeiro de 2027.",
+      "alavancagem": "Não divulgada nas fontes consultadas; conferir no relatório gerencial.",
+      "perspectivas": "Aluguéis corrigidos por inflação e demanda por galpões sustentam os dividendos; a cota depende da queda da Selic.",
+      "riscos": "Desocupações anunciadas para janeiro de 2027.",
+      "fontes": [
+        {
+          "titulo": "Suno: HGLG11",
+          "url": "https://www.suno.com.br/noticias/hglg11-resultado-agosto-2026-distribuicao/"
+        },
+        {
+          "titulo": "brapi: HGLG11 lucra R$ 49,75 mi em outubro",
+          "url": "https://brapi.dev/news/hglg11-lucra-r-49-75-milhoes-em-outubro-e-mantem-dividendo-de-b8a08a84"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "BTLG11"
+      ],
+      "setor": "FII de tijolo · logística",
+      "sinal": "positivo",
+      "tese": "Fundo de galpões do BTG com gestão ativa (venda e reciclagem de ativos) e dividendos estáveis.",
+      "resultados": "Dividendo de R$ 0,81 por cota em novembro, estável há vários meses.",
+      "composicao": "Galpões logísticos, principalmente no raio de 30 km de São Paulo.",
+      "vacancia": "Vacância financeira de 2,1% (junho); a locação em Santo André reduziu a vacância para 1,2% (agosto).",
+      "alavancagem": "Não divulgada nas fontes consultadas; conferir no relatório gerencial.",
+      "perspectivas": "Renegociações de aluguel acima da inflação e reciclagem de portfólio devem manter o dividendo.",
+      "fontes": [
+        {
+          "titulo": "Suno: BTLG11 reduz vacância",
+          "url": "https://www.suno.com.br/noticias/?p=657594"
+        },
+        {
+          "titulo": "Suno: BTLG11 paga R$ 0,81",
+          "url": "https://www.suno.com.br/noticias/?p=670754"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "VILG11"
+      ],
+      "setor": "FII de tijolo · logística",
+      "sinal": "positivo",
+      "tese": "Fundo de galpões da Vinci com ocupação praticamente cheia e guidance de dividendos claro.",
+      "resultados": "Resultado de R$ 0,94 por cota em outubro e dividendo de R$ 0,82 (nono mês seguido). Tem reserva acumulada e ganho com a venda de cotas de HGLG11.",
+      "composicao": "Galpões logísticos próprios e uma posição em cotas de outros FIIs logísticos (em venda).",
+      "vacancia": "Vacância financeira de 0,5% (ocupação de 99,5%).",
+      "alavancagem": "Não divulgada nas fontes consultadas; conferir no relatório gerencial.",
+      "perspectivas": "Guidance de R$ 0,80 a R$ 0,87 por cota até fevereiro de 2027 e revisionais de aluguel a favor do fundo.",
+      "fontes": [
+        {
+          "titulo": "Clube do Acionista: guidance do VILG11 até fevereiro de 2027",
+          "url": "https://acionista.com.br/dividendos-vilg11-fevereiro-2027/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "XPML11"
+      ],
+      "setor": "FII de tijolo · shoppings",
+      "sinal": "atencao",
+      "tese": "Maior FII de shoppings, com participação em 26 shoppings e gestão XP.",
+      "resultados": "Dividendo de R$ 0,80 por cota referente a outubro, o menor em 43 meses, após a venda da participação no Shopping Cidade Jardim.",
+      "composicao": "26 shoppings, com vendas de cerca de R$ 1,55 bi por mês.",
+      "vacancia": "Vacância física subiu de 3,7% (abril) para 5,1% (agosto). Inadimplência líquida de 1,2%.",
+      "alavancagem": "A gestão busca reduzir o endividamento (obrigações de compra de ativos); números não confirmados nas fontes desta edição.",
+      "perspectivas": "Dividendos devem ficar abaixo do patamar anterior até a dívida cair; consumo fraco com Selic alta pesa sobre as vendas.",
+      "riscos": "Vacância subindo e consumo desacelerando.",
+      "fontes": [
+        {
+          "titulo": "Status Invest: dividendo do XPML11 é o menor em 43 meses",
+          "url": "https://statusinvest.com.br/noticias/dividendos-xpml11-menor-valor-43-meses/?amp=1"
+        },
+        {
+          "titulo": "Status Invest: XPML11 resultado",
+          "url": "https://statusinvest.com.br/noticias/xpml11-resultado-julho-distribuicao-shopping/amp/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "TGAR11"
+      ],
+      "setor": "FII híbrido · desenvolvimento imobiliário e CRIs",
+      "sinal": "negativo",
+      "tese": "Fundo que financia e participa de loteamentos e incorporações em cidades médias; dividendo alto, porém volátil.",
+      "resultados": "Dividendo de R$ 0,46 por cota em outubro, contra R$ 0,70 em setembro e R$ 1,00 no início de 2025. O fundo não divulgou o motivo nas fontes consultadas.",
+      "composicao": "171 ativos em 20 estados (PL de R$ 2,55 bi em junho). Vendeu 2.405 unidades no 1º trimestre.",
+      "vacancia": "Não se aplica (fundo de desenvolvimento).",
+      "alavancagem": "Não divulgada nas fontes consultadas; conferir no relatório gerencial.",
+      "perspectivas": "O dividendo depende da velocidade de vendas dos empreendimentos, que sofre com juros altos. É o FII com maior risco da carteira.",
+      "riscos": "Distratos, inadimplência dos compradores e marcação a mercado dos projetos.",
+      "fontes": [
+        {
+          "titulo": "fiis.com.br: TGAR11 anuncia dividendos",
+          "url": "https://fiis.com.br/noticias/tgar11-anuncia-novos-dividendos-veja-valor-e-quem-recebe/"
+        },
+        {
+          "titulo": "Suno: raio-x do TGAR11",
+          "url": "https://www.suno.com.br/noticias/?p=662716"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "KNCR11"
+      ],
+      "setor": "FII de papel · CRIs pós-fixados (CDI)",
+      "sinal": "positivo",
+      "tese": "Fundo de CRIs high grade atrelados ao CDI, da Kinea; ganha diretamente com a Selic alta.",
+      "resultados": "Resultado de R$ 119,6 mi (R$ 0,97 por cota) em outubro, com CRIs gerando R$ 113,8 mi.",
+      "composicao": "Carteira pulverizada de CRIs corporativos com garantias reais, quase toda em CDI.",
+      "vacancia": "Não se aplica (fundo de papel).",
+      "alavancagem": "Sem alavancagem relevante.",
+      "perspectivas": "Com Selic projetada em 13% em 2027, os dividendos devem seguir altos. Perde atratividade relativa quando os cortes de juros se acelerarem (2028).",
+      "fontes": [
+        {
+          "titulo": "Clube do Acionista: KNCR11 outubro 2026",
+          "url": "https://acionista.com.br/kncr11-resultado-outubro-2026-dividendos/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "KNIP11"
+      ],
+      "setor": "FII de papel · CRIs atrelados ao IPCA",
+      "sinal": "neutro",
+      "tese": "Fundo de CRIs indexados à inflação da Kinea; dividendo acompanha o IPCA mensal.",
+      "resultados": "Dividendo de R$ 0,71 por cota (novembro).",
+      "composicao": "CRIs high grade em IPCA, com mais de 100% do PL em ativos-alvo.",
+      "vacancia": "Não se aplica (fundo de papel).",
+      "alavancagem": "Usa operações compromissadas para ficar levemente acima de 100% alocado.",
+      "perspectivas": "Com IPCA de 2027 projetado em 5,2%, a renda segue boa; a cota pode valorizar quando os juros reais caírem.",
+      "fontes": [
+        {
+          "titulo": "fiis.com.br: dividendos de novembro de 2026",
+          "url": "https://euqueroinvestir.com/fundos-imobiliarios/fiis-anunciam-dividendos-para-novembro-de-2026-veja-valores-e-datas"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "MXRF11"
+      ],
+      "setor": "FII de papel · CRIs (híbrido)",
+      "sinal": "neutro",
+      "tese": "Maior FII em número de cotistas; carteira de CRIs high yield com alguns imóveis.",
+      "resultados": "Dividendo de R$ 0,095 por cota referente a outubro, o menor em 7 meses (vinha em R$ 0,10).",
+      "composicao": "Principalmente CRIs, com compras recentes de R$ 130 mi do CRI Leroy/Obramax e R$ 43,9 mi do CRI MPD.",
+      "vacancia": "Não se aplica (fundo de papel).",
+      "alavancagem": "Não divulgada nas fontes consultadas.",
+      "perspectivas": "Dividendo em torno de R$ 0,09–0,10 com Selic alta; atenção ao risco de crédito dos CRIs high yield.",
+      "fontes": [
+        {
+          "titulo": "fiis.com.br: MXRF11 dividendos de novembro de 2026",
+          "url": "https://fiis.com.br/noticias/fundo-imobiliario-mxrf11-dividendos-novembro-2026-yield-jj/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "HABT11"
+      ],
+      "setor": "FII de papel · CRIs high yield",
+      "sinal": "atencao",
+      "tese": "Fundo de CRIs high yield da Habitat; yield alto em troca de mais risco de crédito.",
+      "resultados": "No 3T26 recebeu R$ 17,5 mi em juros e correção dos CRIs.",
+      "composicao": "CRIs de incorporação, loteamentos e corporativos.",
+      "vacancia": "Não se aplica (fundo de papel).",
+      "alavancagem": "11 operações classificadas como em alerta ou estressadas no 3T26, com PDD zerada.",
+      "perspectivas": "Se as operações estressadas não se resolverem, os dividendos podem cair. É o FII de papel com mais risco da carteira.",
+      "fontes": [
+        {
+          "titulo": "Status Invest: notícias de FIIs de papel",
+          "url": "https://statusinvest.com.br/noticias/?p=8765"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "RZTR11"
+      ],
+      "setor": "FII de terras agrícolas",
+      "sinal": "atencao",
+      "tese": "Fundo dono de fazendas arrendadas a produtores (sale and leaseback), com renda atrelada à inflação.",
+      "resultados": "Dividendo caiu de R$ 1,00 (maio) para R$ 0,85 por cota (setembro).",
+      "composicao": "24 ativos (fazendas e recebíveis do agro).",
+      "vacancia": "Um arrendatário está inadimplente (Fazenda Bom Jardim, registrada a R$ 60 mi e avaliada em R$ 82 mi), o que deve reduzir os dividendos.",
+      "alavancagem": "Não divulgada nas fontes consultadas.",
+      "perspectivas": "A reavaliação das fazendas pode elevar o patrimônio, mas a inadimplência no agro (a mesma que afeta o BB) é o principal risco.",
+      "fontes": [
+        {
+          "titulo": "fiis.com.br: RZTR11 prevê dividendos menores",
+          "url": "https://fiis.com.br/noticias/rztr11-preve-dividendos-menores-apos-impacto-de-calote/"
+        },
+        {
+          "titulo": "Suno: RZTR11",
+          "url": "https://www.suno.com.br/noticias/?p=650025"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "HFOF11"
+      ],
+      "setor": "FII de fundos (FOF)",
+      "sinal": "neutro",
+      "tese": "Fundo que compra cotas de outros FIIs com desconto; ganha quando o mercado de FIIs se recupera.",
+      "resultados": "Dividendos de cerca de R$ 0,06 por cota por mês.",
+      "composicao": "Cotas de FIIs diversos, com concentração em fundos da própria Hedge.",
+      "vacancia": "Indireta (depende dos fundos investidos).",
+      "alavancagem": "Não divulgada nas fontes consultadas. Tem programa de recompra de cotas desde agosto de 2025.",
+      "perspectivas": "Negocia com desconto (P/VP ~0,83 segundo a XP) e deve se beneficiar quando a Selic cair.",
+      "riscos": "Concentração em fundos da mesma gestora.",
+      "fontes": [
+        {
+          "titulo": "Money Times: HFOF11 recomendado pela XP",
+          "url": "https://www.moneytimes.com.br/dividendos-de-11-e-desconto-na-bolsa-por-que-este-fundo-imobiliario-e-compra-para-a-xp-igdl/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "IVVB11",
+        "SPYI11",
+        "QQQI11"
+      ],
+      "setor": "ETFs · bolsa americana",
+      "sinal": "neutro",
+      "tese": "IVVB11 replica o S&P 500 em reais. SPYI11 e QQQI11 replicam estratégias de renda com venda de opções cobertas sobre S&P 500 e Nasdaq-100: renda maior em troca de menos alta.",
+      "resultados": "Em novembro, o S&P 500 caiu 3,1% e o Nasdaq 3,8%, mas o dólar subiu 2,3% (R$ 5,57), o que amorteceu a queda em reais.",
+      "composicao": "Ações das 500 maiores empresas americanas (S&P 500) e das 100 maiores não financeiras da Nasdaq.",
+      "alavancagem": "Não se aplica.",
+      "perspectivas": "Dependem dos lucros de tecnologia e dos juros nos EUA. Os ETFs de opções tendem a render melhor em mercados laterais ou em queda leve.",
+      "riscos": "Valuation elevado nos EUA e valorização do real.",
+      "fontes": [
+        {
+          "titulo": "B3 Bora Investir: fechamento de novembro",
+          "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-e-fecha-novembro-com-valorizacao-de-621-dolar-vai-a-r-556/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "GOLD11",
+        "SLVR11"
+      ],
+      "setor": "ETFs · ouro e prata",
+      "sinal": "neutro",
+      "tese": "Proteção contra crises e contra a desvalorização do real.",
+      "resultados": "O ouro está ~27% abaixo do recorde de janeiro de 2026, entre US$ 3.700 e US$ 4.100 por onça em novembro.",
+      "composicao": "Contratos de ouro (GOLD11) e prata física (SLVR11).",
+      "alavancagem": "Não se aplica.",
+      "perspectivas": "O Goldman Sachs projeta ouro a US$ 4.800 no fim de 2027 (antes US$ 5.400) e o UBS projeta US$ 5.000.",
+      "fontes": [
+        {
+          "titulo": "Admiral Markets: ouro em novembro de 2026",
+          "url": "https://admiralmarkets.com/pt/analytics/traders-blog/gold-price-today-xauusd-outlook-november-9-2026"
+        },
+        {
+          "titulo": "Rankia: previsão do preço do ouro",
+          "url": "https://www.rankia.pt/bolsa/previsao-do-preco-do-ouro/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "DOGE",
+        "DOT",
+        "AVAX"
+      ],
+      "setor": "Criptomoedas",
+      "sinal": "atencao",
+      "tese": "Bitcoin como reserva de valor digital e altcoins como apostas de maior risco em plataformas de contratos inteligentes.",
+      "resultados": "O Bitcoin estava perto de US$ 74–76 mil no início de novembro, bem abaixo das máximas. Os ETFs de bitcoin nos EUA tiveram saída de ~US$ 4,7 bi em novembro, o pior mês desde o lançamento.",
+      "composicao": "BTC, ETH e SOL são a maior parte; DOGE, DOT e AVAX são posições menores e mais especulativas.",
+      "alavancagem": "Não se aplica.",
+      "perspectivas": "A recuperação depende da volta da demanda institucional (ETFs). As altcoins menores tendem a cair mais que o bitcoin em mercados de baixa.",
+      "riscos": "Volatilidade extrema e regulação.",
+      "fontes": [
+        {
+          "titulo": "BlockTrends: ETFs de bitcoin perdem US$ 4,7 bi em novembro",
+          "url": "https://blocktrends.com.br/etfs-bitcoin-perdem-4-7-bilhoes-novembro-pior-mes-historia/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "IPCA+2029",
+        "SELIC2031",
+        "CDB-BTG"
+      ],
+      "setor": "Renda fixa",
+      "sinal": "positivo",
+      "tese": "Reserva e proteção: Tesouro Selic e CDB a 100% do CDI rendem a Selic; o IPCA+ 2029 garante juro real até o vencimento.",
+      "resultados": "Com Selic de 13,75% e IPCA de ~5%, o juro real pós-fixado está perto de 8% ao ano, um dos mais altos do mundo.",
+      "alavancagem": "Não se aplica. O CDB tem cobertura do FGC até R$ 250 mil.",
+      "perspectivas": "Selic projetada em 13% (2027) e 11,25% (2028) mantém o pós-fixado atraente. O IPCA+ 2029 se valoriza se os juros reais caírem.",
+      "fontes": [
+        {
+          "titulo": "Clube do Acionista: Focus de 30/11/2026",
+          "url": "https://acionista.com.br/focus-mercado-ve-inflacao-maior-e-pib-mais-fraco-em-2027/"
+        }
+      ]
+    },
+    {
+      "tickers": [
+        "PREVIDENCIA",
+        "FGTS"
+      ],
+      "setor": "Previdência e FGTS",
+      "sinal": "neutro",
+      "tese": "Previdência para longo prazo com benefício fiscal; FGTS como reserva compulsória.",
+      "resultados": "A previdência Zurich é um multimercado de crédito privado; o FGTS rende 3% + TR ao ano mais distribuição de lucros.",
+      "alavancagem": "Não se aplica.",
+      "perspectivas": "O FGTS rende bem abaixo do CDI; vale usá-lo em imóvel quando houver oportunidade.",
+      "fontes": []
+    }
+  ],
+  "acompanhar": [
+    "BBAS3: guidance de 2027 (fevereiro) e evolução da inadimplência do agro.",
+    "SANB3: preço e prazo da OPA do Santander Espanha (1º semestre de 2027).",
+    "TGAR11: motivo do corte de dividendo no próximo relatório gerencial.",
+    "XPML11: plano de redução de dívida e evolução da vacância.",
+    "HGLG11: desocupações previstas para janeiro de 2027.",
+    "RZTR11 e HABT11: recuperação dos créditos inadimplentes.",
+    "PETR4: pagamento de R$ 1,1873 por ação em fevereiro e março de 2027.",
+    "Copom de dezembro e primeiro Focus de 2027."
+  ],
+  "aviso": "Relatório informativo gerado com base em notícias e releases públicos. Não é recomendação de investimento. Os números vêm das fontes citadas e podem ter pequenas divergências entre si; confira os releases oficiais antes de decidir."
+}
