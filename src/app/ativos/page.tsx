@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useJson, usePortfolio } from "@/components/data";
 import { AssetGroups, type AssetExtra } from "@/components/AssetGroups";
 import {
@@ -78,16 +79,25 @@ export default function Activos() {
       <PageHeader
         title="Ativos"
         action={
-          <Segmented
-            label="Visão"
-            size="md"
-            options={[
-              { id: "clase", label: "Por classe" },
-              { id: "cuenta", label: "Por conta" },
-            ]}
-            value={view}
-            onChange={setView}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Segmented
+              label="Visão"
+              size="md"
+              options={[
+                { id: "clase", label: "Por classe" },
+                { id: "cuenta", label: "Por conta" },
+              ]}
+              value={view}
+              onChange={setView}
+            />
+            <Link
+              href="/relatorio?imprimir=1"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-sm font-medium text-ink shadow-[var(--shadow)] transition hover:border-line-strong hover:bg-surface-2"
+            >
+              <Icon name="download" className="h-4 w-4" strokeWidth={2} />
+              Exportar PDF
+            </Link>
+          </div>
         }
         subtitle={
           <>

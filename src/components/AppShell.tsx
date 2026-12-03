@@ -239,7 +239,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh">
       {/* Barra lateral (compu) */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-line bg-surface/70 px-3 py-5 backdrop-blur lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 print:!hidden flex-col border-r border-line bg-surface/70 px-3 py-5 backdrop-blur lg:flex">
         <div className="px-3">
           <Logo />
           <div className="mt-3 flex items-center gap-2.5">
@@ -268,7 +268,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Barra superior (celular): nombre, actualizar debajo; tema a la derecha */}
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line/70 bg-bg/85 px-4 py-2.5 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-20 flex items-center print:hidden justify-between gap-3 border-b border-line/70 bg-bg/85 px-4 py-2.5 backdrop-blur lg:hidden">
         <div className="min-w-0">
           <Logo year={false} />
           <div className="mt-1 flex items-center gap-2 pl-[42px]">
@@ -279,9 +279,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <ThemeToggle compact />
       </header>
 
-      <main className="px-4 pt-5 pb-28 sm:px-6 lg:ml-60 lg:px-10 lg:pt-4 lg:pb-12">
+      <main className="px-4 pt-5 pb-28 sm:px-6 lg:ml-60 lg:px-10 lg:pt-4 lg:pb-12 print:!m-0 print:!p-0">
         {/* Tema arriba a la derecha (compu) */}
-        <div className="mx-auto mb-2 hidden max-w-[1180px] justify-end lg:flex">
+        <div className="mx-auto mb-2 hidden max-w-[1180px] justify-end lg:flex print:!hidden">
           <div className="w-[230px]">
             <ThemeToggle />
           </div>
@@ -294,7 +294,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Pestañas (celular) */}
       <nav
         aria-label="Seções"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-8 border-t border-line bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-8 print:hidden border-t border-line bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
       >
         {NAV.map((n) => (
           <Link key={n.href} href={n.href} className={`flex flex-col items-center gap-1 pt-2.5 pb-2 text-[9.5px] font-medium ${active(n.href) ? "text-accent" : "text-ink-3"}`}>

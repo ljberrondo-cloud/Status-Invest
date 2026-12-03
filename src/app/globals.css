@@ -214,3 +214,95 @@ body {
   .skeleton { animation: none; }
   * { transition: none !important; }
 }
+
+/* Relatório (/relatorio): tablas compactas y reglas para imprimir o guardar en PDF. */
+.report-h2 {
+  margin-bottom: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.report-table th {
+  padding: 0.35rem 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--border);
+}
+.report-table th.text-right {
+  text-align: right;
+}
+.report-table td {
+  padding: 0.4rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  white-space: nowrap;
+}
+.report-table.fixed-cols {
+  table-layout: fixed;
+}
+.report-table.fixed-cols td:first-child {
+  white-space: normal;
+  overflow: hidden;
+}
+.report-table tr:last-child td {
+  border-bottom: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 11mm;
+  }
+  /* Siempre en claro, aunque la app esté en modo oscuro. */
+  :root:root:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f3f4f6;
+    --surface-3: #e9ebef;
+    --border: #e6e8ec;
+    --border-strong: #c9ced6;
+    --text: #0c0f14;
+    --text-2: #475061;
+    --text-3: #6b7384;
+    --accent: #2a78d6;
+    --pos: #0f8a3c;
+    --neg: #d03b3b;
+    --c-acciones: #e87ba4;
+    --c-fiis: #1baf7a;
+    --c-etfs: #6250d6;
+    --c-cripto: #008300;
+    --c-tesouro: #eb6834;
+    --c-renta_fija: #eda100;
+    --c-fondos: #2a78d6;
+    --c-otros: #a3a8b0;
+  }
+  html,
+  body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .report-table td {
+    padding: 0.22rem 0.35rem;
+  }
+  .report-table th {
+    padding: 0.22rem 0.35rem;
+    font-size: 8.5px;
+  }
+  .report-table tr,
+  .avoid-break {
+    break-inside: avoid;
+  }
+  .class-block h3 {
+    break-after: avoid;
+  }
+}
