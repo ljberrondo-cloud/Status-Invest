@@ -279,5 +279,20 @@
       "acciones": 20930.25,
       "renta_fija": 16270.7
     }
+  },
+  {
+    "date": "2026-12-03",
+    "total": 398303.84,
+    "invested": 447269.58,
+    "by_class": {
+      "fondos": 100270.38,
+      "tesouro": 92668.7,
+      "fiis": 84053.72,
+      "otros": 33182.36,
+      "cripto": 26589.46,
+      "etfs": 23576.04,
+      "acciones": 21684.21,
+      "renta_fija": 16278.97
+    }
   }
 ]
