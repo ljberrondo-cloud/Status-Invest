@@ -6,6 +6,7 @@ import { usePortfolio } from "@/components/data";
 import { ErrorState, Skeleton } from "@/components/ui";
 import { Icon } from "@/components/icons";
 import { usePrivacy } from "@/components/privacy";
+import { useStandalone } from "@/components/standalone";
 import { isoToBr } from "@/lib/dates";
 import { fmtBRL, fmtPct, fmtTime, signClass } from "@/lib/format";
 import {
@@ -46,6 +47,7 @@ export default function Gerencial() {
   const { data, error } = usePortfolio();
   const { hidden } = usePrivacy();
   const printed = useRef(false);
+  const standalone = useStandalone();
   const r = LATEST_REPORT;
   const [ano, mes] = r.mes.split("-").map(Number);
   const mesLabel = `${MESES[mes - 1]} de ${ano}`;
@@ -68,13 +70,13 @@ export default function Gerencial() {
   }, [ano, mes]);
 
   useEffect(() => {
-    if (!data || printed.current) return;
+    if (!data || printed.current || standalone) return;
     if (new URLSearchParams(window.location.search).get("imprimir") !== "1")
       return;
     printed.current = true;
     const t = setTimeout(() => window.print(), 400);
     return () => clearTimeout(t);
-  }, [data]);
+  }, [data, standalone]);
 
   if (!data && error) return <ErrorState message={error.message} />;
   if (!data) return <Skeleton className="h-96" />;
@@ -141,13 +143,19 @@ export default function Gerencial() {
           <Icon name="chevron" className="h-4 w-4 rotate-90" strokeWidth={2} />
           Voltar
         </Link>
-        <button
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white shadow-[var(--shadow)] hover:opacity-90"
-        >
-          <Icon name="download" className="h-4 w-4" strokeWidth={2} />
-          Salvar em PDF
-        </button>
+        {standalone ? (
+          <p className="max-w-[260px] text-right text-xs text-ink-3">
+            No app instalado não dá para salvar em PDF. Use o PDF do email ou abra a página no navegador.
+          </p>
+        ) : (
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white shadow-[var(--shadow)] hover:opacity-90"
+          >
+            <Icon name="download" className="h-4 w-4" strokeWidth={2} />
+            Salvar em PDF
+          </button>
+        )}
       </div>
       {hidden && (
         <p className="mb-4 rounded-xl bg-warn-bg px-4 py-2.5 text-sm text-warn print:hidden">
@@ -371,3 +379,4 @@ function Fontes({ fontes }: { fontes: { titulo: string; url: string }[] }) {
     </p>
   );
 }
+

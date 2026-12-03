@@ -6,6 +6,7 @@ import { useJson, usePortfolio } from "@/components/data";
 import { ErrorState, Skeleton } from "@/components/ui";
 import { Icon } from "@/components/icons";
 import { usePrivacy } from "@/components/privacy";
+import { useStandalone } from "@/components/standalone";
 import { ACCOUNTS } from "@/lib/accounts";
 import type { BemValue } from "@/lib/bens";
 import { summarizeByAccount } from "@/lib/by-account";
@@ -24,6 +25,7 @@ export default function Relatorio() {
   const received = useJson<{ imported: boolean; summary?: ReceivedSummary }>("/api/received");
   const { hidden } = usePrivacy();
   const printed = useRef(false);
+  const standalone = useStandalone();
   const today = isoDateSP();
 
   // Nombre del archivo al guardar: el navegador usa el título de la página al momento de imprimir.
@@ -46,13 +48,13 @@ export default function Relatorio() {
 
   const ready = !!data && !bens.isLoading && !received.isLoading;
   useEffect(() => {
-    if (!ready || printed.current) return;
+    if (!ready || printed.current || standalone) return;
     if (new URLSearchParams(window.location.search).get("imprimir") !== "1") return;
     printed.current = true;
     // Deja pintar la página (y cargar las fuentes) antes de abrir el diálogo.
     const t = setTimeout(() => window.print(), 400);
     return () => clearTimeout(t);
-  }, [ready]);
+  }, [ready, standalone]);
 
   if (!data && error) return <ErrorState message={error.message} />;
   if (!data) return <Skeleton className="h-96" />;
@@ -77,13 +79,19 @@ export default function Relatorio() {
           <Icon name="chevron" className="h-4 w-4 rotate-90" strokeWidth={2} />
           Voltar
         </Link>
-        <button
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white shadow-[var(--shadow)] hover:opacity-90"
-        >
-          <Icon name="download" className="h-4 w-4" strokeWidth={2} />
-          Salvar em PDF
-        </button>
+        {standalone ? (
+          <p className="max-w-[260px] text-right text-xs text-ink-3">
+            No app instalado não dá para salvar em PDF. Abra esta página no navegador para exportar.
+          </p>
+        ) : (
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white shadow-[var(--shadow)] hover:opacity-90"
+          >
+            <Icon name="download" className="h-4 w-4" strokeWidth={2} />
+            Salvar em PDF
+          </button>
+        )}
       </div>
       {hidden && (
         <p className="mb-4 rounded-xl bg-warn-bg px-4 py-2.5 text-sm text-warn print:hidden">
