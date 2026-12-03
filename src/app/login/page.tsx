@@ -1,30 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+/**
+ * Formulario nativo (sin fetch): el servidor responde con la cookie y la redirección juntas.
+ * Así el ingreso funciona también en el navegador interno de Gmail en el iPhone.
+ */
 export default function Login() {
   const [password, setPassword] = useState("");
+  const [next, setNext] = useState("/");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    const next = new URLSearchParams(window.location.search).get("next") ?? "/";
-    const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password, next }) });
-    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; next?: string; error?: string };
-    if (j.ok) {
-      window.location.assign(j.next ?? "/");
-      return;
-    }
-    setError(j.error ?? "Não foi possível entrar");
-    setBusy(false);
-  }
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    setNext(q.get("next") ?? "/");
+    if (q.get("erro")) setError("Senha incorreta");
+    // Al volver con el botón "atrás" del navegador, la página puede quedar en "Entrando…".
+    const show = () => setBusy(false);
+    window.addEventListener("pageshow", show);
+    return () => window.removeEventListener("pageshow", show);
+  }, []);
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-bg px-4">
-      <form onSubmit={submit} className="card w-full max-w-sm p-7">
+      <form method="post" action="/api/login" onSubmit={() => setBusy(true)} className="card w-full max-w-sm p-7">
+        <input type="hidden" name="next" value={next} />
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-bg">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -41,7 +42,9 @@ export default function Login() {
         </label>
         <input
           id="pw"
+          name="password"
           type="password"
+          required
           autoComplete="current-password"
           autoFocus
           value={password}
@@ -55,7 +58,7 @@ export default function Login() {
         )}
         <button
           type="submit"
-          disabled={busy || !password}
+          disabled={busy}
           className="mt-5 w-full rounded-xl bg-ink py-2.5 text-sm font-semibold text-bg transition hover:opacity-90 disabled:opacity-50"
         >
           {busy ? "Entrando…" : "Entrar"}
