@@ -6,7 +6,7 @@ import { usePortfolio, useRefresh } from "./data";
 import { Icon, type IconName } from "./icons";
 import { ThemeToggle } from "./theme";
 import { usePrivacy } from "./privacy";
-import { fmtTime } from "@/lib/format";
+import { fmtDDMM, fmtTime } from "@/lib/format";
 import type { Indicator } from "@/lib/types";
 
 const NAV: { href: string; label: string; short?: string; icon: IconName }[] = [
@@ -287,6 +287,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
         <div key={hidden ? "privado" : "visible"} className="mx-auto max-w-[1180px]">
+          <StaleQuotesBanner />
           {children}
         </div>
       </main>
@@ -303,6 +304,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         ))}
       </nav>
+    </div>
+  );
+}
+
+/**
+ * Aviso global cuando hay cotizaciones de mercado viejas (el proveedor dejó de responder y se muestra
+ * el último dato guardado). Sin esto la app parece "actualizada" con precios de hace días.
+ */
+function StaleQuotesBanner() {
+  const { data } = usePortfolio();
+  const stale = data?.positions.filter((p) => p.status === "stale" && p.quote) ?? [];
+  if (!stale.length) return null;
+  const oldest = stale.reduce((min, p) => (p.quote!.asOf < min ? p.quote!.asOf : min), stale[0].quote!.asOf);
+  const quota = data?.errors.some((e) => /limite mensal/i.test(e.message));
+  return (
+    <div role="status" className="mb-4 flex items-start gap-2.5 rounded-2xl border border-warn/20 bg-warn-bg px-4 py-3 text-sm text-warn print:hidden">
+      <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
+      <p>
+        <b>Cotações desatualizadas:</b> {stale.length} {stale.length === 1 ? "ativo usa" : "ativos usam"} o último preço disponível, de {fmtDDMM(oldest)}.{" "}
+        {quota
+          ? "A brapi bloqueou as consultas porque o plano gratuito chegou ao limite mensal."
+          : "O provedor de cotações não está respondendo."}{" "}
+        Valores e variações podem não refletir o mercado de hoje.
+      </p>
     </div>
   );
 }

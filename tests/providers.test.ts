@@ -4,7 +4,7 @@ import { mapCoingecko } from "@/providers/coingecko";
 import { parseTesouroLines, tesouroQuote } from "@/providers/tesouro";
 import { manualProvider } from "@/providers/manual";
 import { routeAssets } from "@/providers";
-import { applyFallback } from "@/lib/portfolio-service";
+import { applyFallback, markStaleQuotes } from "@/lib/portfolio-service";
 import type { Asset, Quote, Snapshot } from "@/lib/types";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -123,6 +123,35 @@ describe("brapi: errores de cuenta", () => {
     expect(r.errors).toHaveLength(1);
     expect(r.errors[0].tickers).toEqual(["AAA3", "BBB3", "CCC11"]);
     expect(r.errors[0].message).toBe("HTTP 403: Dividendos e JCP requer o plano Startup");
+  });
+
+  it("con la cuota mensual agotada (429) no reintenta ni pide ticker por ticker", async () => {
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ error: true, code: "MONTHLY_LIMIT_EXCEEDED", message: "Limite mensal de 1.000 requisições atingido" }), { status: 429 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const assets: Asset[] = ["AAA3", "BBB3", "CCC11"].map((t) => ({ ticker: t, class: "acciones", quantity: 1 }));
+    const r = await brapiProvider.getQuotes(assets);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(r.quotes).toEqual([]);
+    expect(r.errors).toHaveLength(1);
+    expect(r.errors[0].tickers).toEqual(["AAA3", "BBB3", "CCC11"]);
+    expect(r.errors[0].message).toBe("HTTP 429: Limite mensal de requisições do plano atingido");
+  });
+});
+
+describe("cotizaciones viejas", () => {
+  it("un precio de mercado de hace más de 5 días queda como desactualizado", () => {
+    const now = Date.parse("2026-12-04T12:00:00Z");
+    const quotes = new Map<string, Quote>([
+      ["OLD3", { ticker: "OLD3", price: 10, previousClose: 9, changePct: 1, asOf: "2026-11-20T21:00:00Z", source: "brapi", kind: "market" }],
+      ["NEW3", { ticker: "NEW3", price: 10, previousClose: 9, changePct: 1, asOf: "2026-12-03T21:00:00Z", source: "brapi", kind: "market" }],
+      ["MAN", { ticker: "MAN", price: 10, previousClose: null, changePct: null, asOf: "2026-01-01T00:00:00Z", source: "manual", kind: "manual" }],
+    ]);
+    expect(markStaleQuotes(quotes, now)).toEqual(["OLD3"]);
+    expect(quotes.get("OLD3")?.kind).toBe("fallback");
+    expect(quotes.get("NEW3")?.kind).toBe("market");
+    expect(quotes.get("MAN")?.kind).toBe("manual");
   });
 });
 

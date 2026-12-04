@@ -1,7 +1,7 @@
 import { config, QUOTES_TAG, SLOW_TAG } from "@/lib/config";
 import { isoDateSP } from "@/lib/dates";
 import type { Asset, DividendEvent, ProviderError, Quote } from "@/lib/types";
-import { errorMessage, fetchJson, HttpError, withRetry } from "./http";
+import { errorMessage, fetchJson, HttpError, isQuotaError, withRetry } from "./http";
 import type { DividendProvider, PriceProvider, ProviderResult } from "./types";
 
 const BASE = "https://brapi.dev/api/quote";
@@ -76,11 +76,11 @@ function chunk<T>(arr: T[], size: number): T[][] {
 }
 
 /** Token inválido o función fuera del plan: afecta a todos los tickers, no tiene sentido seguir pidiendo. */
-const isAccountError = (e: unknown) => e instanceof HttpError && [401, 402, 403].includes(e.status);
+const isAccountError = (e: unknown) => (e instanceof HttpError && [401, 402, 403].includes(e.status)) || isQuotaError(e);
 
 /**
  * Pide en lotes; si un lote falla (p.ej. plan que limita tickers por request), reintenta de a uno.
- * Ante un error de cuenta (401/402/403) corta y marca el resto como fallido, para no gastar cuota.
+ * Ante un error de cuenta (401/402/403) o la cuota mensual agotada corta y marca el resto como fallido, para no gastar cuota.
  */
 async function fetchAll(tickers: string[], extra = "") {
   const ok: BrapiQuote[] = [];
@@ -92,7 +92,7 @@ async function fetchAll(tickers: string[], extra = "") {
     try {
       ok.push(...(await requestQuotes(batch, extra)));
     } catch (batchErr) {
-      if (isAccountError(batchErr) && batch.length === 1) return abort(done, batchErr), { ok, failed };
+      if (isAccountError(batchErr) && (batch.length === 1 || isQuotaError(batchErr))) return abort(done, batchErr), { ok, failed };
       if (batch.length === 1) {
         failed.push({ ticker: batch[0], message: errorMessage(batchErr) });
       } else {

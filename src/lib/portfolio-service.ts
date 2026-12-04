@@ -21,6 +21,26 @@ export function applyFallback(assets: Asset[], quotes: Map<string, Quote>, snaps
   return used;
 }
 
+/** Más días que esto sin cotización nueva (feriados largos incluidos) = dato viejo servido desde caché. */
+export const STALE_QUOTE_DAYS = 5;
+
+/**
+ * Un precio "de mercado" con fecha de hace días (p. ej. la caché sigue sirviendo el último dato porque
+ * el proveedor dejó de responder) se marca como desactualizado, igual que el del snapshot.
+ */
+export function markStaleQuotes(quotes: Map<string, Quote>, now = Date.now()): string[] {
+  const stale: string[] = [];
+  for (const [t, q] of quotes) {
+    if (q.kind !== "market") continue;
+    const at = Date.parse(q.asOf);
+    if (Number.isFinite(at) && now - at > STALE_QUOTE_DAYS * 86_400_000) {
+      quotes.set(t, { ...q, kind: "fallback" });
+      stale.push(t);
+    }
+  }
+  return stale;
+}
+
 export async function fetchQuotes(assets: Asset[]): Promise<{ quotes: Map<string, Quote>; errors: ProviderError[] }> {
   const { groups, unsupported } = routeAssets(assets, priceProviders);
   const errors: ProviderError[] = [];
@@ -59,6 +79,7 @@ export async function getPortfolioData(): Promise<PortfolioResponse> {
   const [portfolio, snapshot] = await Promise.all([loadPortfolio(), loadLatestSnapshot().catch(() => null)]);
   const [{ quotes, errors }, ind] = await Promise.all([fetchQuotes(portfolio.assets), safeIndicators()]);
   applyFallback(portfolio.assets, quotes, snapshot);
+  markStaleQuotes(quotes);
   const valuation = valuePortfolio(portfolio.assets, quotes);
   const got = new Set(ind.indicators.map((i) => i.id));
   const indicators = [...ind.indicators, ...(snapshot?.indicators ?? []).filter((i) => !got.has(i.id))];

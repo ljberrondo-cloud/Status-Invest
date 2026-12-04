@@ -14,9 +14,16 @@ export class HttpError extends Error {
   constructor(
     public status: number,
     message: string,
+    /** Código de error del proveedor, si lo manda (p. ej. brapi: MONTHLY_LIMIT_EXCEEDED). */
+    public code?: string,
   ) {
     super(message);
   }
+}
+
+/** Cuota mensual del plan agotada: reintentar no sirve y sólo suma pedidos rechazados. */
+export function isQuotaError(e: unknown): boolean {
+  return e instanceof HttpError && (e.code === "MONTHLY_LIMIT_EXCEEDED" || (e.status === 429 && /limite mensal|monthly limit/i.test(e.message)));
 }
 
 export async function cachedFetch(url: string, opts: CachedFetchOptions): Promise<Response> {
@@ -33,11 +40,14 @@ export async function cachedFetch(url: string, opts: CachedFetchOptions): Promis
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       let msg = body.slice(0, 160);
+      let code: string | undefined;
       try {
-        const j = JSON.parse(body) as { message?: string };
+        const j = JSON.parse(body) as { message?: string; code?: string };
         if (j.message) msg = j.message;
+        if (typeof j.code === "string") code = j.code;
       } catch {}
-      throw new HttpError(res.status, `HTTP ${res.status}${msg ? `: ${msg}` : ""}`);
+      if (code === "MONTHLY_LIMIT_EXCEEDED") msg = "Limite mensal de requisições do plano atingido";
+      throw new HttpError(res.status, `HTTP ${res.status}${msg ? `: ${msg}` : ""}`, code);
     }
     return res;
   } catch (e) {
@@ -65,7 +75,7 @@ export async function withRetry<T>(fn: () => Promise<T>, tries = 3): Promise<T> 
     try {
       return await fn();
     } catch (e) {
-      if (i >= tries - 1 || !(e instanceof HttpError && e.status === 429)) throw e;
+      if (i >= tries - 1 || !(e instanceof HttpError && e.status === 429) || isQuotaError(e)) throw e;
       await sleep(1000 * (i + 1) * (i + 1));
     }
   }

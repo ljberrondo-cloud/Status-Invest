@@ -7,7 +7,7 @@ import { buildSignal, type SignalResult } from "./signals";
 import { summarize, type TechSummary } from "./technical";
 import { CLASS_LABELS, type AssetClass, type ProviderError } from "./types";
 import { b3History, cryptoHistory, type PriceHistory } from "@/providers/history";
-import { errorMessage, withRetry } from "@/providers/http";
+import { errorMessage, isQuotaError, withRetry } from "@/providers/http";
 
 export interface AnalysisRow extends SignalResult {
   ticker: string;
@@ -58,12 +58,16 @@ export async function getAnalysis(): Promise<AnalysisResponse> {
   };
   const histories = new Map<string, PriceHistory>();
   const queue = async (provider: "brapi" | "coingecko") => {
-    for (const p of data.positions.filter((x) => kind(x) === provider)) {
+    const list = data.positions.filter((x) => kind(x) === provider);
+    for (const [i, p] of list.entries()) {
       const a = p.asset;
       try {
         histories.set(a.ticker, await withRetry(() => (provider === "brapi" ? b3History(a.ticker) : cryptoHistory((a.provider_id ?? a.ticker).toLowerCase()))));
       } catch (e) {
-        errors.push({ provider, message: `Historial: ${errorMessage(e)}`, tickers: [a.ticker] });
+        // Cuota del plan agotada: el resto también fallaría; no seguir pidiendo.
+        const rest = isQuotaError(e) ? list.slice(i).map((x) => x.asset.ticker) : [a.ticker];
+        errors.push({ provider, message: `Historial: ${errorMessage(e)}`, tickers: rest });
+        if (isQuotaError(e)) break;
       }
     }
   };
