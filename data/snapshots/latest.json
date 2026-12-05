@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T22:31:26.820Z",
-  "total": 395802.48,
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T22:24:21.847Z",
+  "total": 393547.17,
   "invested": 447269.58,
-  "day_change": -2903.63,
+  "day_change": -2272.51,
   "by_class": {
     "fondos": 100270.38,
-    "tesouro": 92650.33,
+    "tesouro": 92578.15,
     "fiis": 84053.72,
     "otros": 33182.36,
-    "cripto": 24098.21,
     "etfs": 23576.04,
+    "cripto": 21915.07,
     "acciones": 21684.21,
     "renta_fija": 16287.23
   },
@@ -26,10 +26,10 @@
     },
     "IPCA+2029": {
       "ticker": "IPCA+2029",
-      "price": 4025.51,
-      "previousClose": 4026.65,
-      "changePct": -0.028311375460987984,
-      "asOf": "2026-12-03T12:00:00-03:00",
+      "price": 4021.67,
+      "previousClose": 4025.51,
+      "changePct": -0.09539163981707026,
+      "asOf": "2026-12-04T12:00:00-03:00",
       "source": "tesouro",
       "kind": "market"
     },
@@ -80,10 +80,10 @@
     },
     "SELIC2031": {
       "ticker": "SELIC2031",
-      "price": 20316.37,
-      "previousClose": 20307.83,
-      "changePct": 0.04205274517266116,
-      "asOf": "2026-12-03T12:00:00-03:00",
+      "price": 20326.46,
+      "previousClose": 20316.37,
+      "changePct": 0.04966438394260464,
+      "asOf": "2026-12-04T12:00:00-03:00",
       "source": "tesouro",
       "kind": "market"
     },
@@ -123,24 +123,6 @@
       "source": "brapi",
       "kind": "market"
     },
-    "ETH": {
-      "ticker": "ETH",
-      "price": 8530.02,
-      "previousClose": 9320.955878658808,
-      "changePct": -8.48556616891329,
-      "asOf": "2026-12-04T22:30:59.000Z",
-      "source": "coingecko",
-      "kind": "market"
-    },
-    "BTC": {
-      "ticker": "BTC",
-      "price": 273933,
-      "previousClose": 307071.02829163853,
-      "changePct": -10.791649240242196,
-      "asOf": "2026-12-04T22:30:59.000Z",
-      "source": "coingecko",
-      "kind": "market"
-    },
     "SPYI11": {
       "ticker": "SPYI11",
       "price": 109.69,
@@ -148,6 +130,24 @@
       "changePct": -1.18,
       "asOf": "2026-11-29T06:59:39.000Z",
       "source": "brapi",
+      "kind": "market"
+    },
+    "ETH": {
+      "ticker": "ETH",
+      "price": 7632.71,
+      "previousClose": 8542.892572092022,
+      "changePct": -10.654266858808596,
+      "asOf": "2026-12-05T22:23:23.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
+    "BTC": {
+      "ticker": "BTC",
+      "price": 248691,
+      "previousClose": 274078.1168347849,
+      "changePct": -9.262730322278289,
+      "asOf": "2026-12-05T22:23:23.000Z",
+      "source": "coingecko",
       "kind": "market"
     },
     "QQQI11": {
@@ -161,10 +161,10 @@
     },
     "SOL": {
       "ticker": "SOL",
-      "price": 345.35,
-      "previousClose": 400.07787219790373,
-      "changePct": -13.679304955619193,
-      "asOf": "2026-12-04T22:30:59.000Z",
+      "price": 324.66,
+      "previousClose": 345.39847768090317,
+      "changePct": -6.004218032501693,
+      "asOf": "2026-12-05T22:23:55.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -231,15 +231,6 @@
       "source": "brapi",
       "kind": "market"
     },
-    "DOGE": {
-      "ticker": "DOGE",
-      "price": 0.29738,
-      "previousClose": 0.32483650239153716,
-      "changePct": -8.45240673058438,
-      "asOf": "2026-12-04T22:30:59.000Z",
-      "source": "coingecko",
-      "kind": "market"
-    },
     "RANI3": {
       "ticker": "RANI3",
       "price": 8.18,
@@ -303,6 +294,15 @@
       "source": "brapi",
       "kind": "market"
     },
+    "DOGE": {
+      "ticker": "DOGE",
+      "price": 0.255232,
+      "previousClose": 0.29824434492322033,
+      "changePct": -14.42184760763641,
+      "asOf": "2026-12-05T22:23:55.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
     "GOLD11": {
       "ticker": "GOLD11",
       "price": 20.89,
@@ -350,19 +350,19 @@
     },
     "AVAX": {
       "ticker": "AVAX",
-      "price": 33.26,
-      "previousClose": 35.98693881525561,
-      "changePct": -7.57757926911974,
-      "asOf": "2026-12-04T22:30:59.000Z",
+      "price": 30.62,
+      "previousClose": 33.41410309167004,
+      "changePct": -8.362047258921027,
+      "asOf": "2026-12-05T22:23:55.000Z",
       "source": "coingecko",
       "kind": "market"
     },
     "DOT": {
       "ticker": "DOT",
-      "price": 3.21,
-      "previousClose": 3.736003366169747,
-      "changePct": -14.079306537376599,
-      "asOf": "2026-12-04T22:30:59.000Z",
+      "price": 2.92,
+      "previousClose": 3.2128754523312404,
+      "changePct": -9.115680227153906,
+      "asOf": "2026-12-05T22:23:55.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -425,7 +425,7 @@
       "label": "Selic",
       "unit": "% a.a.",
       "value": 13.75,
-      "date": "2026-12-04"
+      "date": "2026-12-05"
     },
     {
       "id": "ipca12m",
