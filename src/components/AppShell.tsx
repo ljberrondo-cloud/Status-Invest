@@ -324,7 +324,7 @@ function StaleQuotesBanner() {
       <p>
         <b>Cotações desatualizadas:</b> {stale.length} {stale.length === 1 ? "ativo usa" : "ativos usam"} o último preço disponível, de {fmtDDMM(oldest)}.{" "}
         {quota
-          ? "A brapi bloqueou as consultas porque o plano gratuito chegou ao limite mensal."
+          ? "O provedor de cotações bloqueou as consultas por limite do plano."
           : "O provedor de cotações não está respondendo."}{" "}
         Valores e variações podem não refletir o mercado de hoje.
       </p>

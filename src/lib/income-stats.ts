@@ -1,6 +1,6 @@
 /**
  * Rendimiento por cuota a partir de los proventos cobrados (extractos de B3).
- * brapi gratis no da dividendos, así que se usa lo que efectivamente se cobró.
+ * Se usa lo que efectivamente se cobró (extractos de B3), no lo anunciado.
  */
 import type { ReceivedPayment } from "./received";
 

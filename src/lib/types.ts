@@ -12,7 +12,7 @@ export const CLASS_LABELS: Record<AssetClass, string> = {
   otros: "FGTS",
 };
 
-export type ProviderName = "brapi" | "coingecko" | "tesouro" | "cdi" | "manual";
+export type ProviderName = "yahoo" | "brapi" | "coingecko" | "tesouro" | "cdi" | "manual";
 
 /** Una posición tal como figura en data/portfolio.json. */
 export interface Asset {

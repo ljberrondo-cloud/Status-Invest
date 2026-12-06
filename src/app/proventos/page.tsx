@@ -7,7 +7,7 @@ import { PageHeader, Segmented } from "@/components/ui";
 
 const TABS = [
   { id: "recibidos", label: "Recebidos" },
-  { id: "calendario", label: "Próximos" },
+  { id: "calendario", label: "Anunciados" },
 ] as const;
 
 export default function Proventos() {

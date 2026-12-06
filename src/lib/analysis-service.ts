@@ -49,20 +49,20 @@ export async function getAnalysis(): Promise<AnalysisResponse> {
   const base = targets ? investableBase(data, targets) : data.total;
   const errors: ProviderError[] = [];
 
-  // Un pedido a la vez por proveedor (brapi gratis no acepta simultáneos; CoinGecko limita por minuto).
+  // Un pedido a la vez por proveedor (CoinGecko limita por minuto; Yahoo no hace falta apurarlo).
   const kind = (p: (typeof data.positions)[number]) => {
     const a = p.asset;
-    if (a.provider ? a.provider === "brapi" : B3_CLASSES.includes(a.class)) return "brapi" as const;
+    if (a.provider ? a.provider === "yahoo" || a.provider === "brapi" : B3_CLASSES.includes(a.class)) return "yahoo" as const;
     if (a.provider ? a.provider === "coingecko" : a.class === "cripto") return "coingecko" as const;
     return null;
   };
   const histories = new Map<string, PriceHistory>();
-  const queue = async (provider: "brapi" | "coingecko") => {
+  const queue = async (provider: "yahoo" | "coingecko") => {
     const list = data.positions.filter((x) => kind(x) === provider);
     for (const [i, p] of list.entries()) {
       const a = p.asset;
       try {
-        histories.set(a.ticker, await withRetry(() => (provider === "brapi" ? b3History(a.ticker) : cryptoHistory((a.provider_id ?? a.ticker).toLowerCase()))));
+        histories.set(a.ticker, await withRetry(() => (provider === "yahoo" ? b3History(a.ticker) : cryptoHistory((a.provider_id ?? a.ticker).toLowerCase()))));
       } catch (e) {
         // Cuota del plan agotada: el resto también fallaría; no seguir pidiendo.
         const rest = isQuotaError(e) ? list.slice(i).map((x) => x.asset.ticker) : [a.ticker];
@@ -71,7 +71,7 @@ export async function getAnalysis(): Promise<AnalysisResponse> {
       }
     }
   };
-  await Promise.all([queue("brapi"), queue("coingecko")]);
+  await Promise.all([queue("yahoo"), queue("coingecko")]);
 
   const rows = data.positions.map((p): AnalysisRow => {
     const a = p.asset;

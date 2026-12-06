@@ -5,7 +5,7 @@ function intEnv(name: string, def: number, min: number, max: number): number {
 }
 
 export const config = {
-  /** Caché de precios de mercado (brapi, CoinGecko). Entre 1 y 6 h. */
+  /** Caché de precios de mercado (Yahoo, CoinGecko). Entre 1 y 6 h. */
   get quotesRevalidate() {
     return intEnv("QUOTES_REVALIDATE_SECONDS", 3600, 3600, 21600);
   },

@@ -4,7 +4,7 @@ App web mobile-first para ver el patrimonio valuado en reales con precios del d�
 
 - **Stack**: Next.js 16 (App Router) + TypeScript + Tailwind 4 + Recharts + SWR. Tests con Vitest.
 - **Sin base de datos**: las posiciones viven en [`data/portfolio.json`](data/portfolio.json) y los objetivos en [`data/targets.json`](data/targets.json). El código no tiene activos hardcodeados.
-- **Fuentes gratuitas, sin scraping**: brapi.dev (B3), CoinGecko (cripto), API SGS del Banco Central (CDI, Selic, IPCA, dólar PTAX), el CSV de datos abiertos de Tesouro Transparente (Tesouro Direto) y DolarAPI (peso argentino: dólar oficial, blue, MEP y real).
+- **Fuentes gratuitas, sin claves**: Yahoo Finance (B3 e índices, API JSON de gráficos; no oficial), CoinGecko (cripto), API SGS del Banco Central (CDI, Selic, IPCA, dólar PTAX), el CSV de datos abiertos de Tesouro Transparente (Tesouro Direto) y DolarAPI (peso argentino: dólar oficial, blue, MEP y real).
 
 ## Correrla localmente
 
@@ -33,13 +33,12 @@ Van en `.env.local` (local), en las variables de entorno de Vercel (producción)
 
 | Variable | Obligatoria | Cómo obtenerla |
 |---|---|---|
-| `BRAPI_TOKEN` | Sí | Creá una cuenta en [brapi.dev](https://brapi.dev/dashboard) → *API Keys*. Sin token sólo cotizan unos pocos tickers de prueba (PETR4, VALE3…). Se envía como `Authorization: Bearer`. |
+| `BRAPI_TOKEN` | No | Ya no se usa: B3 cotiza por Yahoo Finance (el plan gratis de brapi, 1.000 pedidos/mes, no alcanzaba). |
 | `COINGECKO_API_KEY` | No | Clave "Demo" gratuita en [coingecko.com/en/api](https://www.coingecko.com/en/api/pricing). Sin clave funciona, pero con límite de requests más bajo. |
 | `QUOTES_REVALIDATE_SECONDS` | No | Caché de cotizaciones (3600–21600). Default 3600 (1 h). |
 | `SLOW_REVALIDATE_SECONDS` | No | Caché de BCB, Tesouro y proventos. Default 21600 (6 h). |
 | `APP_PASSWORD` | Recomendada | Contraseña de la pantalla de ingreso. Elegila vos; queda recordada un año en cada dispositivo. Sin esta variable la app no pide contraseña. |
 | `GITHUB_UPLOAD_TOKEN` | Para subir extractos | Token *fine-grained* de GitHub (github.com/settings/personal-access-tokens/new) con acceso sólo a este repositorio y permiso **Contents: Read and write**. Lo usa el botón "Subir extracto de B3". |
-| `BRAPI_BATCH_SIZE` | No | Tickers por request a brapi. Default 1 (límite del plan gratuito); con plan pago, hasta 10. Si un lote falla se reintenta de a uno. |
 
 BCB y Tesouro Transparente no requieren clave.
 
@@ -60,7 +59,8 @@ BCB y Tesouro Transparente no requieren clave.
 ```
 data/                     portfolio.json · targets.json · history.json · snapshots/{fecha}.json · snapshots/latest.json
 src/providers/            un adaptador por fuente, misma interfaz (PriceProvider)
-  brapi.ts                acciones, FIIs, ETFs + proventos
+  yahoo.ts                acciones, FIIs, ETFs, índices, historial y proventos (Yahoo Finance)
+  brapi.ts                (sin uso) proveedor anterior, por si se contrata un plan
   coingecko.ts            cripto en BRL
   bcb.ts                  indicadores (CDI, Selic, IPCA, PTAX) + devengo CDI para CDB
   tesouro.ts              PU base de Tesouro Direto (CSV oficial, D-1)
@@ -123,11 +123,12 @@ Cripto, previdencia (Zurich), FGTS y el CDB no están en B3: siguen siendo valor
 
 - La variación diaria de cripto es la de las últimas 24 h (CoinGecko). En B3, fuera del horario de mercado se muestra la del último pregão.
 - Tesouro Transparente publica con un día de atraso (D-1): se ve la fecha en la tabla.
-- Los proventos dependen de que el plan de brapi incluya el módulo de dividendos. El monto es bruto y usa tu cantidad actual.
+- Proventos anunciados: Yahoo Finance da el valor por cota y la data ex (no la fecha de pago ni si es JCP). El monto es bruto y usa tu cantidad actual.
 - El historial arranca con el primer snapshot del Action. Los días con activos sin cotización quedan marcados con `missing` en `history.json`.
 
 ## Análisis y horario de bolsas
 
 - **Columna izquierda → inflación:** Brasil (IPCA, BCB), EE.UU. (CPI del BLS vía FRED, `fred.stlouisfed.org`) y Argentina (IPC del INDEC vía `api.argentinadatos.com`), sin claves. Si falta un mes en la fuente, el 12 meses se muestra con el último mes comparable y se aclara.
-- **Resumen → bolsas:** Ibovespa, S&P 500 y Nasdaq con su valor (brapi), si están abiertas y cuánto falta para cerrar o abrir, en hora de Brasília. Los horarios y feriados de B3 y NYSE/Nasdaq están en `src/lib/market-hours.ts` (cargar los feriados de cada año nuevo).
-- **Análisis:** señal Compra / Hodl / Alerta / Venta por activo. Técnico: medias de 20/50 ruedas (200 en cripto), RSI 14, MACD y caída desde el máximo (3 meses de B3 por brapi gratis, 1 año de cripto por CoinGecko). Fundamental: P/L (brapi), rango de 52 semanas y rendimiento por cuota de los proventos cobrados. También cuenta el peso de la clase frente a `data/targets.json`. Reglas en `src/lib/signals.ts`; caché de 6 h. No es una recomendación de inversión.
+- **Resumen → bolsas:** Ibovespa, S&P 500 y Nasdaq con su valor (Yahoo Finance), si están abiertas y cuánto falta para cerrar o abrir, en hora de Brasília. Los horarios y feriados de B3 y NYSE/Nasdaq están en `src/lib/market-hours.ts` (cargar los feriados de cada año nuevo).
+- **Estado de las fuentes:** `/api/health` (público, sin datos de la cartera) dice si Yahoo responde.
+- **Análisis:** señal Compra / Hodl / Alerta / Venta por activo. Técnico: medias de 20/50 ruedas (200 en cripto), RSI 14, MACD y caída desde el máximo (1 año de B3 por Yahoo Finance y de cripto por CoinGecko). Fundamental: rango de 52 semanas y rendimiento por cuota de los proventos cobrados. También cuenta el peso de la clase frente a `data/targets.json`. Reglas en `src/lib/signals.ts`; caché de 6 h. No es una recomendación de inversión.

@@ -97,7 +97,7 @@ describe("manual + ruteo + fallback", () => {
       { ticker: "BTC", class: "cripto", quantity: 1 },
       { ticker: "X", class: "renta_fija", quantity: 1, provider: "tesouro" },
     ]);
-    expect([...groups.keys()].map((p) => p.id).sort()).toEqual(["brapi", "coingecko", "tesouro"]);
+    expect([...groups.keys()].map((p) => p.id).sort()).toEqual(["coingecko", "tesouro", "yahoo"]);
   });
 
   it("completa con el snapshot conservando la fecha original", () => {
@@ -190,5 +190,48 @@ describe("inflación EE.UU. y Argentina", () => {
       { id: "ipcAr12m", label: "Argentina", value: 33.1, unit: "% 12m", date: "2026-10-01" },
       { id: "ipcArMes", label: "Argentina mês", value: 2.2, unit: "% mes", date: "2026-10-01" },
     ]);
+  });
+});
+
+import { mapYahooDividends, mapYahooQuote, yahooProvider, yahooSymbol } from "@/providers/yahoo";
+describe("yahoo", () => {
+  const chart = {
+    meta: { symbol: "PETR4.SA", currency: "BRL", regularMarketPrice: 41.78, chartPreviousClose: 41.39, regularMarketTime: 1796418355 },
+    events: { dividends: { "1": { amount: 1.17, date: 1796130000 }, "2": { amount: 0, date: 1 } } },
+  };
+
+  it("símbolo de B3 con sufijo .SA; índices quedan igual", () => {
+    expect(yahooSymbol("petr4")).toBe("PETR4.SA");
+    expect(yahooSymbol("^BVSP")).toBe("^BVSP");
+  });
+
+  it("normaliza la cotización con variación del día", () => {
+    const q = mapYahooQuote("PETR4", chart)!;
+    expect(q).toMatchObject({ ticker: "PETR4", price: 41.78, previousClose: 41.39, source: "yahoo", kind: "market", asOf: "2026-12-04T21:05:55.000Z" });
+    expect(q.changePct).toBeCloseTo(0.942, 2);
+  });
+
+  it("descarta precios inválidos o en otra moneda", () => {
+    expect(mapYahooQuote("X", { meta: { regularMarketPrice: 0 } })).toBeNull();
+    expect(mapYahooQuote("X", { meta: { regularMarketPrice: 10, currency: "USD" } })).toBeNull();
+  });
+
+  it("proventos: valor por cota y data ex, sin inventar pagamento", () => {
+    expect(mapYahooDividends("HGLG11", chart)).toEqual([
+      { ticker: "HGLG11", label: "PROVENTO", rate: 1.17, exDate: "2026-12-01", paymentDate: null },
+    ]);
+  });
+
+  it("si query1 falla usa query2, y reporta los tickers sin datos", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes("query1")) return new Response("down", { status: 503 });
+      if (url.includes("XXXX3")) return new Response(JSON.stringify({ chart: { result: null, error: { description: "No data found" } } }), { status: 200 });
+      return new Response(JSON.stringify({ chart: { result: [chart] } }), { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const assets: Asset[] = ["PETR4", "XXXX3"].map((t) => ({ ticker: t, class: "acciones", quantity: 1 }));
+    const r = await yahooProvider.getQuotes(assets);
+    expect(r.quotes.map((q) => q.ticker)).toEqual(["PETR4"]);
+    expect(r.errors).toEqual([{ provider: "Yahoo Finance", message: "No data found", tickers: ["XXXX3"] }]);
   });
 });

@@ -201,7 +201,7 @@ export default function Analisis() {
 
       <div className="rounded-xl bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
         <strong className="font-medium text-ink-2">Como é calculado.</strong> Técnico: médias de 20 e 50 pregões (e 200 em cripto), RSI de 14 pregões, cruzamento
-        do MACD e queda desde a máxima, sobre 3 meses de fechamentos diários da B3 (brapi) e 1 ano de cripto (CoinGecko). Fundamentalista: P/L da brapi, faixa de 52
+        do MACD e queda desde a máxima, sobre 1 ano de fechamentos diários da B3 (Yahoo Finance) e de cripto (CoinGecko). Fundamentalista: faixa de 52
         semanas e o rendimento efetivamente recebido por cota nos últimos 12 meses (sem amortizações). Também pesa se a classe está acima ou abaixo da
         meta. Renda fixa, Previdência e FGTS ficam em Hodl. É uma regra automática para organizar o olhar, não uma recomendação de investimento: confirme
         com sua própria análise antes de operar. Atualiza a cada 6 horas.

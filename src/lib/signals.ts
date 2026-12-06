@@ -23,9 +23,9 @@ export interface SignalInput {
   /** Fuera de los objetivos (previdencia de la empresa, FGTS): no se puede mover. */
   excluded: boolean;
   tech: TechSummary | null;
-  /** Precio / lucro (brapi). */
+  /** Precio / lucro (si la fuente lo informa; Yahoo no). */
   pe: number | null;
-  /** Mínimo y máximo de 52 semanas (brapi). */
+  /** Mínimo y máximo de 52 semanas (Yahoo). */
   low52: number | null;
   high52: number | null;
   price: number | null;

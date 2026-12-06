@@ -1,45 +1,36 @@
 /**
  * Historial de precios diarios y datos fundamentales básicos para el análisis.
- * brapi (plan gratis): hasta 3 meses de cierres + P/L, LPA y rango de 52 semanas.
+ * Yahoo Finance (B3): 1 año de cierres y rango de 52 semanas (sin P/L).
  * CoinGecko: 1 año de cierres en reales.
  */
 import { config, SLOW_TAG } from "@/lib/config";
-import { brapiHeaders } from "./brapi";
 import { fetchJson } from "./http";
+import { yahooChart, yahooSymbol } from "./yahoo";
 
 export interface PriceHistory {
   closes: { date: string; close: number }[];
   pe: number | null;
   low52: number | null;
   high52: number | null;
-  source: "brapi" | "coingecko";
-}
-
-interface BrapiHist {
-  results?: {
-    priceEarnings?: number | null;
-    fiftyTwoWeekLow?: number | null;
-    fiftyTwoWeekHigh?: number | null;
-    historicalDataPrice?: { date: number; close: number | null }[] | null;
-  }[];
+  source: "yahoo" | "coingecko";
 }
 
 const finite = (n: unknown): number | null => (typeof n === "number" && Number.isFinite(n) ? n : null);
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
 export async function b3History(ticker: string): Promise<PriceHistory> {
-  const j = await fetchJson<BrapiHist>(`https://brapi.dev/api/quote/${encodeURIComponent(ticker)}?range=3mo&interval=1d&fundamental=true`, {
-    revalidate: config.slowRevalidate,
-    tags: [SLOW_TAG, "brapi-history"],
-    headers: brapiHeaders(),
+  const r = await yahooChart(yahooSymbol(ticker), "range=1y&interval=1d", true);
+  const ts = r.timestamp ?? [];
+  const cl = r.indicators?.quote?.[0]?.close ?? [];
+  const byDay = new Map<string, number>();
+  ts.forEach((t, i) => {
+    const c = cl[i];
+    if (typeof c === "number" && c > 0) byDay.set(day(t * 1000), Math.round(c * 100) / 100);
   });
-  const r = j.results?.[0];
-  if (!r) throw new Error("Sem dados");
-  const closes = (r.historicalDataPrice ?? [])
-    .filter((p) => typeof p.close === "number" && p.close > 0)
-    .map((p) => ({ date: day(p.date * 1000), close: p.close as number }))
-    .sort((a, b) => a.date.localeCompare(b.date));
-  return { closes, pe: finite(r.priceEarnings), low52: finite(r.fiftyTwoWeekLow), high52: finite(r.fiftyTwoWeekHigh), source: "brapi" };
+  const closes = [...byDay].map(([date, close]) => ({ date, close })).sort((a, b) => a.date.localeCompare(b.date));
+  if (!closes.length) throw new Error("Sem histórico no Yahoo");
+  const m = r.meta ?? {};
+  return { closes, pe: null, low52: finite(m.fiftyTwoWeekLow), high52: finite(m.fiftyTwoWeekHigh), source: "yahoo" };
 }
 
 export async function cryptoHistory(coinId: string): Promise<PriceHistory> {

@@ -19,6 +19,6 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // Todo menos la pantalla de ingreso, su API y los archivos estáticos.
-  matcher: ["/((?!login|api/login|_next/static|_next/image|favicon.ico|.*\\.(?:png|svg|ico|woff2?)$).*)"],
+  // Todo menos la pantalla de ingreso, su API, el estado de las fuentes (sin datos de la cartera) y los archivos estáticos.
+  matcher: ["/((?!login|api/login|api/health|_next/static|_next/image|favicon.ico|.*\\.(?:png|svg|ico|woff2?)$).*)"],
 };

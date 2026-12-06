@@ -66,7 +66,7 @@ export default function Resumo() {
         </Card>
       </div>
       <p className="pb-2 text-center text-[11px] text-ink-3">
-        Preços: brapi (B3), CoinGecko, Tesouro Transparente e Banco Central. Valores manuais: Zurich e FGTS.
+        Preços: Yahoo Finance (B3 e índices), CoinGecko, Tesouro Transparente e Banco Central. Valores manuais: Zurich e FGTS.
       </p>
     </div>
   );
