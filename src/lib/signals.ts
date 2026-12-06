@@ -23,8 +23,16 @@ export interface SignalInput {
   /** Fuera de los objetivos (previdencia de la empresa, FGTS): no se puede mover. */
   excluded: boolean;
   tech: TechSummary | null;
-  /** Precio / lucro (si la fuente lo informa; Yahoo no). */
+  /** Precio / lucro de 12 meses (balances de la CVM). */
   pe: number | null;
+  /** Precio / valor patrimonial (acción o cota de FII). */
+  pvp?: number | null;
+  /** Lucro 12 meses / patrimonio, en %. */
+  roe?: number | null;
+  /** Deuda neta / patrimonio (null en bancos y aseguradoras). */
+  divPl?: number | null;
+  /** Vacancia física del FII, en %. */
+  vacancia?: number | null;
   /** Mínimo y máximo de 52 semanas (Yahoo). */
   low52: number | null;
   high52: number | null;
@@ -115,6 +123,28 @@ function fundPart(i: SignalInput, alerts: string[]): { score: number | null; not
         notes.push({ text: `P/L ${num(i.pe)}: cara em relação ao lucro`, tone: "neg" });
       } else notes.push({ text: `P/L ${num(i.pe)}: preço razoável`, tone: "neutral" });
     }
+    if (i.pvp != null) {
+      any = true;
+      notes.push({ text: `P/VP ${num(i.pvp, 2)}: ${i.pvp < 1 ? "abaixo do valor patrimonial" : i.pvp > 3 ? "bem acima do valor patrimonial" : "acima do valor patrimonial"}`, tone: "neutral" });
+    }
+    if (i.roe != null) {
+      any = true;
+      if (i.roe >= 15) {
+        s += 0.5;
+        notes.push({ text: `ROE de ${num(i.roe)}%: muito rentável`, tone: "pos" });
+      } else if (i.roe >= 0 && i.roe < 5) {
+        s -= 0.5;
+        notes.push({ text: `ROE de ${num(i.roe)}%: pouco rentável`, tone: "neg" });
+      } else if (i.roe >= 0) notes.push({ text: `ROE de ${num(i.roe)}%`, tone: "neutral" });
+    }
+    if (i.divPl != null) {
+      any = true;
+      if (i.divPl <= 0) notes.push({ text: "Caixa líquido: tem mais caixa que dívida", tone: "pos" });
+      else if (i.divPl > 2) {
+        s -= 0.5;
+        notes.push({ text: `Dívida líquida de ${num(i.divPl, 1)}× o patrimônio: alavancada`, tone: "neg" });
+      } else notes.push({ text: `Dívida líquida de ${num(i.divPl, 1)}× o patrimônio`, tone: "neutral" });
+    }
     if (i.dy !== null) {
       any = true;
       if (i.dy >= 8) {
@@ -143,6 +173,27 @@ function fundPart(i: SignalInput, alerts: string[]): { score: number | null; not
         s += 0.5;
         notes.push({ text: `Rendimento mensal em alta (${pct(i.incomeTrend)})`, tone: "pos" });
       } else notes.push({ text: "Rendimento mensal estável", tone: "pos" });
+    }
+    if (i.pvp != null) {
+      any = true;
+      if (i.pvp < 0.9) {
+        s += 0.5;
+        notes.push({ text: `P/VP ${num(i.pvp, 2)}: cota com desconto sobre o patrimônio`, tone: "pos" });
+      } else if (i.pvp > 1.1) {
+        s -= 0.5;
+        notes.push({ text: `P/VP ${num(i.pvp, 2)}: cota com ágio sobre o patrimônio`, tone: "neg" });
+      } else notes.push({ text: `P/VP ${num(i.pvp, 2)}: perto do valor patrimonial`, tone: "neutral" });
+    }
+    if (i.vacancia != null) {
+      any = true;
+      if (i.vacancia >= 30) {
+        s -= 0.5;
+        alerts.push(`Vacância física de ${num(i.vacancia)}% nos imóveis`);
+      } else if (i.vacancia >= 15) {
+        s -= 0.5;
+        notes.push({ text: `Vacância física de ${num(i.vacancia)}%: alta`, tone: "neg" });
+      } else if (i.vacancia <= 5) notes.push({ text: `Vacância física de ${num(i.vacancia)}%: imóveis quase cheios`, tone: "pos" });
+      else notes.push({ text: `Vacância física de ${num(i.vacancia)}%`, tone: "neutral" });
     }
   } else if (i.cls === "etfs") notes.push({ text: "ETF: replica um índice, sem balanço próprio para analisar", tone: "neutral" });
   else if (i.cls === "cripto") notes.push({ text: "Cripto: não tem lucro nem dividendos, só análise técnica", tone: "neutral" });

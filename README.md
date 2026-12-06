@@ -4,7 +4,7 @@ App web mobile-first para ver el patrimonio valuado en reales con precios del d�
 
 - **Stack**: Next.js 16 (App Router) + TypeScript + Tailwind 4 + Recharts + SWR. Tests con Vitest.
 - **Sin base de datos**: las posiciones viven en [`data/portfolio.json`](data/portfolio.json) y los objetivos en [`data/targets.json`](data/targets.json). El código no tiene activos hardcodeados.
-- **Fuentes gratuitas, sin claves**: Yahoo Finance (B3 e índices, API JSON de gráficos; no oficial), CoinGecko (cripto), API SGS del Banco Central (CDI, Selic, IPCA, dólar PTAX), el CSV de datos abiertos de Tesouro Transparente (Tesouro Direto) y DolarAPI (peso argentino: dólar oficial, blue, MEP y real).
+- **Fuentes gratuitas, sin claves**: Yahoo Finance (B3 e índices, API JSON de gráficos; no oficial), CoinGecko (cripto), API SGS del Banco Central (CDI, Selic, IPCA, dólar PTAX), el CSV de datos abiertos de Tesouro Transparente (Tesouro Direto) y DolarAPI (peso argentino: dólar oficial, blue, MEP y real). Fundamentos de los datos abiertos de la CVM (balances ITR/DFP de las empresas e informes mensual y trimestral de los FIIs): P/L, P/VP, ROE, deuda neta, vacancia.
 
 ## Correrla localmente
 
@@ -123,6 +123,7 @@ Cripto, previdencia (Zurich), FGTS y el CDB no están en B3: siguen siendo valor
 
 - La variación diaria de cripto es la de las últimas 24 h (CoinGecko). En B3, fuera del horario de mercado se muestra la del último pregão.
 - Tesouro Transparente publica con un día de atraso (D-1): se ve la fecha en la tabla.
+- Fundamentos (Análise y Resumo gerencial): el Action `cvm.yml` corre los lunes, baja los archivos de dados.cvm.gov.br y guarda en `data/cvm/fundamentos.json` sólo las acciones y FIIs de la cartera (`npm run cvm` para correrlo a mano). El P/L usa el lucro de los últimos 12 meses de los controladores (incluye efectos no recurrentes) y el precio del día.
 - Proventos anunciados: Yahoo Finance da el valor por cota y la data ex (no la fecha de pago ni si es JCP). El monto es bruto y usa tu cantidad actual.
 - El historial arranca con el primer snapshot del Action. Los días con activos sin cotización quedan marcados con `missing` en `history.json`.
 

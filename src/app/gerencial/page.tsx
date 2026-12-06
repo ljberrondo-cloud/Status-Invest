@@ -15,6 +15,7 @@ import {
   type AnaliseAtivo,
   type Sinal,
 } from "@/lib/gerencial";
+import { fundamentos } from "@/lib/fundamentos";
 import type { Position } from "@/lib/types";
 
 const MESES = [
@@ -341,6 +342,7 @@ function AtivoCard({ a, ps }: { a: AnaliseAtivo; ps: Position[] }) {
         </div>
       </header>
       <p className="mt-2 leading-relaxed text-ink-2">{a.tese}</p>
+      {single && <CvmLine p={single} />}
       <dl className="mt-2.5 grid gap-x-4 gap-y-1.5 sm:grid-cols-[110px_1fr] print:grid-cols-[92px_1fr]">
         {rows
           .filter(([, v]) => !!v)
@@ -355,6 +357,24 @@ function AtivoCard({ a, ps }: { a: AnaliseAtivo; ps: Position[] }) {
       </dl>
       <Fontes fontes={a.fontes} />
     </article>
+  );
+}
+
+const d = (n: number | null, dec = 1) => (n == null ? "—" : n.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+
+/** Indicadores con el precio de hoy y el último balance/informe entregado a la CVM. */
+function CvmLine({ p }: { p: Position }) {
+  const f = fundamentos(p.asset.ticker, p.asset.class, p.price);
+  if (!f) return null;
+  const parts =
+    f.tipo === "empresa"
+      ? [`P/L ${d(f.pl)}`, `P/VP ${d(f.pvp, 2)}`, `ROE ${d(f.roe)}%`, ...(f.divPl != null ? [`Dív. líq./PL ${d(f.divPl, 2)}×`] : []), `balanço ${isoToBr(f.ref)}`]
+      : [`P/VP ${d(f.pvp, 2)}`, `VP/cota R$ ${d(f.vpCota, 2)}`, ...(f.vacancia != null ? [`vacância ${d(f.vacancia)}%`] : []), `informe ${f.ref.slice(5)}/${f.ref.slice(0, 4)}`];
+  return (
+    <div className="num mt-2 rounded-md bg-surface-2 px-2.5 py-1.5 text-[11.5px] text-ink-2 print:text-[9.5px]">
+      <span className="font-semibold text-ink-3">CVM hoje · </span>
+      {parts.join(" · ")}
+    </div>
   );
 }
 

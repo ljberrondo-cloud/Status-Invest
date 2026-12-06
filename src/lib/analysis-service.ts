@@ -6,8 +6,11 @@ import { getPortfolioData } from "./portfolio-service";
 import { buildSignal, type SignalResult } from "./signals";
 import { summarize, type TechSummary } from "./technical";
 import { CLASS_LABELS, type AssetClass, type ProviderError } from "./types";
+import { fundamentos, type Fundamentos } from "./fundamentos";
 import { b3History, cryptoHistory, type PriceHistory } from "@/providers/history";
 import { errorMessage, isQuotaError, withRetry } from "@/providers/http";
+
+export type { Fundamentos };
 
 export interface AnalysisRow extends SignalResult {
   ticker: string;
@@ -19,6 +22,8 @@ export interface AnalysisRow extends SignalResult {
   indicators: Pick<TechSummary, "rsi" | "trend" | "ret1m" | "retPeriod" | "points" | "fromHigh"> | null;
   pe: number | null;
   dy: number | null;
+  /** Fundamentos de la CVM (último balance o informe del FII). */
+  fundamentos: Fundamentos | null;
   /** Cierres para el minigráfico (hasta 60 puntos). */
   spark: number[];
   /** "3 meses" (B3) o "1 año" (cripto). */
@@ -82,11 +87,17 @@ export async function getAnalysis(): Promise<AnalysisResponse> {
     const income = incomeStats(payments, a.ticker, p.price, today, a.class === "fiis");
     const target = targets?.allocation[a.class];
     const cur = classPct[a.class];
+    const fund = fundamentos(a.ticker, a.class, p.price);
+    const pe = fund?.tipo === "empresa" ? fund.pl : (h?.pe ?? null);
     const sig = buildSignal({
       cls: a.class,
       excluded,
       tech,
-      pe: h?.pe ?? null,
+      pe,
+      pvp: fund?.pvp ?? null,
+      roe: fund?.tipo === "empresa" ? fund.roe : null,
+      divPl: fund?.tipo === "empresa" ? fund.divPl : null,
+      vacancia: fund?.tipo === "fii" ? fund.vacancia : null,
       low52: h?.low52 ?? null,
       high52: h?.high52 ?? null,
       price: p.price,
@@ -106,8 +117,9 @@ export async function getAnalysis(): Promise<AnalysisResponse> {
       value: p.value,
       price: p.price,
       indicators: tech ? { rsi: tech.rsi, trend: tech.trend, ret1m: tech.ret1m, retPeriod: tech.retPeriod, points: tech.points, fromHigh: tech.fromHigh } : null,
-      pe: h?.pe ?? null,
+      pe,
       dy: income.dy,
+      fundamentos: fund,
       spark: downsample(closes),
       period: h ? (h.source === "coingecko" ? "1 ano" : "3 meses") : null,
       asOf: h?.closes.at(-1)?.date ?? null,

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useJson } from "@/components/data";
 import { Icon } from "@/components/icons";
 import { ErrorState, PageHeader, ProviderErrors, Skeleton, TickerAvatar } from "@/components/ui";
-import type { AnalysisResponse, AnalysisRow } from "@/lib/analysis-service";
+import type { AnalysisResponse, AnalysisRow, Fundamentos } from "@/lib/analysis-service";
 import { fmtBRL, fmtPct, signClass } from "@/lib/format";
 import { SIGNAL_LABELS, type Note, type SignalKind } from "@/lib/signals";
 
@@ -85,6 +85,46 @@ function Third({ r }: { r: AnalysisRow }) {
   return <Metric label="Da máxima" value={fh != null ? fmtPct(fh, 1) : "—"} tone={fh != null && fh <= -25 ? "text-neg" : ""} />;
 }
 
+const dec = (n: number | null | undefined, d = 1) => (n == null ? "—" : n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }));
+const bi = (n: number) => `R$ ${(n / 1e9).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} bi`;
+const mesAno = (ym: string) => `${ym.slice(5, 7)}/${ym.slice(0, 4)}`;
+
+/** Indicadores de los balances (acciones) o del informe del FII, de la CVM. */
+function CvmBlock({ f }: { f: Fundamentos }) {
+  const items: [string, string, string?][] =
+    f.tipo === "empresa"
+      ? [
+          ["P/L", dec(f.pl), f.pl != null && f.pl < 0 ? "text-neg" : ""],
+          ["P/VP", dec(f.pvp, 2)],
+          ["ROE", f.roe != null ? `${dec(f.roe)}%` : "—", f.roe != null && f.roe < 0 ? "text-neg" : ""],
+          ...(f.financeira ? [] : ([["Margem líq.", f.margem != null ? `${dec(f.margem)}%` : "—"]] as [string, string][])),
+          ...(f.financeira ? [] : ([["Dív. líq./PL", f.divPl != null ? `${dec(f.divPl, 2)}×` : "—", f.divPl != null && f.divPl > 2 ? "text-neg" : ""]] as [string, string, string][])),
+          ["Lucro 12m", bi(f.lucro12m), f.lucro12m < 0 ? "text-neg" : ""],
+        ]
+      : [
+          ["P/VP", dec(f.pvp, 2)],
+          ["VP/cota", `R$ ${dec(f.vpCota, 2)}`],
+          ["Vacância", f.vacancia != null ? `${dec(f.vacancia)}%` : "—", f.vacancia != null && f.vacancia >= 15 ? "text-neg" : ""],
+          ["Rend. s/ VP", f.dyVp != null ? `${dec(f.dyVp)}% a.a.` : "—"],
+          ["Cotistas", f.cotistas != null ? f.cotistas.toLocaleString("pt-BR") : "—"],
+        ];
+  const ref =
+    f.tipo === "empresa"
+      ? `${f.doc === "ITR" ? "ITR" : "Balanço anual"} de ${f.ref.split("-").reverse().join("/")}${f.financeira ? " · instituição financeira: sem dívida líquida" : ""}`
+      : `Informe mensal de ${mesAno(f.ref)}${f.vacancia != null && f.vacanciaRef ? ` · vacância do trimestre até ${f.vacanciaRef.split("-").reverse().join("/")} (${f.imoveis} imóveis)` : f.vacancia == null ? " · sem imóveis para renda (fundo de papel ou fundos)" : ""}`;
+  return (
+    <div className="mb-4 rounded-lg border border-line bg-surface px-3 py-2.5">
+      <div className="eyebrow mb-2">Fundamentos (CVM)</div>
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+        {items.map(([l, v, tone]) => (
+          <Metric key={l} label={l} value={v} tone={tone ?? ""} />
+        ))}
+      </div>
+      <div className="mt-2 text-[11px] text-ink-3">{ref}</div>
+    </div>
+  );
+}
+
 function Row({ r }: { r: AnalysisRow }) {
   const [open, setOpen] = useState(false);
   const ind = r.indicators;
@@ -126,6 +166,7 @@ function Row({ r }: { r: AnalysisRow }) {
               </>
             )}
           </div>
+          {r.fundamentos && <CvmBlock f={r.fundamentos} />}
           <div className="grid gap-5 md:grid-cols-3">
             <Notes title="Técnico" notes={r.tech} />
             <Notes title="Fundamentalista" notes={r.fund} />
@@ -201,8 +242,10 @@ export default function Analisis() {
 
       <div className="rounded-xl bg-surface-2 px-4 py-3 text-xs leading-relaxed text-ink-3">
         <strong className="font-medium text-ink-2">Como é calculado.</strong> Técnico: médias de 20 e 50 pregões (e 200 em cripto), RSI de 14 pregões, cruzamento
-        do MACD e queda desde a máxima, sobre 1 ano de fechamentos diários da B3 (Yahoo Finance) e de cripto (CoinGecko). Fundamentalista: faixa de 52
-        semanas e o rendimento efetivamente recebido por cota nos últimos 12 meses (sem amortizações). Também pesa se a classe está acima ou abaixo da
+        do MACD e queda desde a máxima, sobre 1 ano de fechamentos diários da B3 (Yahoo Finance) e de cripto (CoinGecko). Fundamentalista: P/L, P/VP, ROE e dívida
+        líquida das ações com o último balanço entregue à CVM (lucro dos últimos 12 meses); P/VP e vacância física dos FIIs com os informes mensal e
+        trimestral da CVM; faixa de 52 semanas e o rendimento efetivamente recebido por cota nos últimos 12 meses (sem amortizações). Os dados da CVM
+        são atualizados toda semana. Também pesa se a classe está acima ou abaixo da
         meta. Renda fixa, Previdência e FGTS ficam em Hodl. É uma regra automática para organizar o olhar, não uma recomendação de investimento: confirme
         com sua própria análise antes de operar. Atualiza a cada 6 horas.
       </div>

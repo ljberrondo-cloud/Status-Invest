@@ -1,0 +1,42 @@
+name: Fundamentos CVM
+
+on:
+  schedule:
+    # Lunes 10:17 UTC: la CVM publica los informes y balances a lo largo de la semana.
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/cvm.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  cvm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Bajar datos de la CVM
+        run: npm run cvm
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cvm/
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "cvm: $(TZ=America/Sao_Paulo date +%F)"
+            git pull --rebase
+            git push
+          fi
