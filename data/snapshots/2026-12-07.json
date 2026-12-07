@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T22:38:39.091Z",
+  "total": 391988.41,
+  "invested": 447269.58,
+  "day_change": -631.37,
+  "by_class": {
+    "fondos": 100270.38,
+    "tesouro": 92578.15,
+    "fiis": 81508.89,
+    "otros": 33182.36,
+    "etfs": 24013.53,
+    "cripto": 23498.01,
+    "acciones": 20641.58,
+    "renta_fija": 16295.51
+  },
+  "quotes": {
+    "PREVIDENCIA": {
+      "ticker": "PREVIDENCIA",
+      "price": 3.5040673186187425,
+      "previousClose": null,
+      "changePct": null,
+      "asOf": "2026-11-26T12:00:00-03:00",
+      "source": "manual",
+      "kind": "manual"
+    },
+    "IPCA+2029": {
+      "ticker": "IPCA+2029",
+      "price": 4021.67,
+      "previousClose": 4025.51,
+      "changePct": -0.09539163981707026,
+      "asOf": "2026-12-04T12:00:00-03:00",
+      "source": "tesouro",
+      "kind": "market"
+    },
+    "FGTS": {
+      "ticker": "FGTS",
+      "price": 33182.36,
+      "previousClose": null,
+      "changePct": null,
+      "asOf": "2026-11-20T12:00:00-03:00",
+      "source": "manual",
+      "kind": "manual"
+    },
+    "XPML11": {
+      "ticker": "XPML11",
+      "price": 89,
+      "previousClose": 89.1,
+      "changePct": -0.11223344556677253,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "CDB-BTG": {
+      "ticker": "CDB-BTG",
+      "price": 16295.506109715394,
+      "previousClose": 16287.234149235679,
+      "changePct": 0.05078800000000625,
+      "asOf": "2026-12-04T12:00:00-03:00",
+      "source": "bcb-cdi",
+      "kind": "accrual"
+    },
+    "KNCR11": {
+      "ticker": "KNCR11",
+      "price": 102.44,
+      "previousClose": 102.26,
+      "changePct": 0.17602190494816408,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "VILG11": {
+      "ticker": "VILG11",
+      "price": 89.47,
+      "previousClose": 89.42,
+      "changePct": 0.055915902482662885,
+      "asOf": "2026-12-07T21:05:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "SELIC2031": {
+      "ticker": "SELIC2031",
+      "price": 20326.46,
+      "previousClose": 20316.37,
+      "changePct": 0.04966438394260464,
+      "asOf": "2026-12-04T12:00:00-03:00",
+      "source": "tesouro",
+      "kind": "market"
+    },
+    "MXRF11": {
+      "ticker": "MXRF11",
+      "price": 8.75,
+      "previousClose": 8.76,
+      "changePct": -0.11415525114155008,
+      "asOf": "2026-12-07T21:05:35.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "IVVB11": {
+      "ticker": "IVVB11",
+      "price": 464,
+      "previousClose": 469.7,
+      "changePct": -1.2135405578028506,
+      "asOf": "2026-12-07T21:15:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "HABT11": {
+      "ticker": "HABT11",
+      "price": 59.78,
+      "previousClose": 60.1,
+      "changePct": -0.5324459234608989,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "HFOF11": {
+      "ticker": "HFOF11",
+      "price": 5.57,
+      "previousClose": 5.68,
+      "changePct": -1.9366197183098492,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "SPYI11": {
+      "ticker": "SPYI11",
+      "price": 111.78,
+      "previousClose": 113.18,
+      "changePct": -1.2369676621311234,
+      "asOf": "2026-12-07T20:54:30.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "ETH": {
+      "ticker": "ETH",
+      "price": 8277.25,
+      "previousClose": 8140.744888770683,
+      "changePct": 1.6768135237551884,
+      "asOf": "2026-12-07T22:37:58.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
+    "BTC": {
+      "ticker": "BTC",
+      "price": 271821,
+      "previousClose": 260973.294241707,
+      "changePct": 4.156634413422453,
+      "asOf": "2026-12-07T22:37:58.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
+    "QQQI11": {
+      "ticker": "QQQI11",
+      "price": 93.48,
+      "previousClose": 95.18,
+      "changePct": -1.7860895146039113,
+      "asOf": "2026-12-07T21:15:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "SOL": {
+      "ticker": "SOL",
+      "price": 337.27,
+      "previousClose": 348.2973791783122,
+      "changePct": -3.166081583596051,
+      "asOf": "2026-12-07T22:37:58.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
+    "PRIO3": {
+      "ticker": "PRIO3",
+      "price": 57.72,
+      "previousClose": 60,
+      "changePct": -3.800000000000002,
+      "asOf": "2026-12-07T21:05:57.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "TGAR11": {
+      "ticker": "TGAR11",
+      "price": 29.84,
+      "previousClose": 29.8,
+      "changePct": 0.13422818791946023,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "BTLG11": {
+      "ticker": "BTLG11",
+      "price": 96.8,
+      "previousClose": 96.95,
+      "changePct": -0.15471892728211004,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "HGLG11": {
+      "ticker": "HGLG11",
+      "price": 142,
+      "previousClose": 142.8,
+      "changePct": -0.5602240896358622,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "KNIP11": {
+      "ticker": "KNIP11",
+      "price": 86.74,
+      "previousClose": 87.53,
+      "changePct": -0.9025476979321446,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "BBAS3": {
+      "ticker": "BBAS3",
+      "price": 15.04,
+      "previousClose": 15.33,
+      "changePct": -1.8917155903457334,
+      "asOf": "2026-12-07T21:08:22.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "VIVT3": {
+      "ticker": "VIVT3",
+      "price": 34.84,
+      "previousClose": 34.54,
+      "changePct": 0.8685581933989701,
+      "asOf": "2026-12-07T21:04:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "PSSA3": {
+      "ticker": "PSSA3",
+      "price": 41.89,
+      "previousClose": 42.36,
+      "changePct": -1.1095372993389963,
+      "asOf": "2026-12-07T21:04:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "DOGE": {
+      "ticker": "DOGE",
+      "price": 0.278898,
+      "previousClose": 0.2767682219932646,
+      "changePct": 0.7695168149713162,
+      "asOf": "2026-12-07T22:37:58.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
+    "RANI3": {
+      "ticker": "RANI3",
+      "price": 7.66,
+      "previousClose": 7.81,
+      "changePct": -1.920614596670928,
+      "asOf": "2026-12-07T21:05:30.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "CMIG4": {
+      "ticker": "CMIG4",
+      "price": 11.29,
+      "previousClose": 11.18,
+      "changePct": 0.9838998211091184,
+      "asOf": "2026-12-07T21:05:38.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "RZTR11": {
+      "ticker": "RZTR11",
+      "price": 68.69,
+      "previousClose": 68.02,
+      "changePct": 0.9850044104675122,
+      "asOf": "2026-12-07T21:03:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "GOLD11": {
+      "ticker": "GOLD11",
+      "price": 22.24,
+      "previousClose": 22.34,
+      "changePct": -0.44762757385855606,
+      "asOf": "2026-12-07T21:16:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "VBBR3": {
+      "ticker": "VBBR3",
+      "price": 31.8,
+      "previousClose": 31.67,
+      "changePct": 0.4104831070413609,
+      "asOf": "2026-12-07T21:04:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "BPAC11": {
+      "ticker": "BPAC11",
+      "price": 55.21,
+      "previousClose": 56.95,
+      "changePct": -3.055311676909573,
+      "asOf": "2026-12-07T21:05:30.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "VALE3": {
+      "ticker": "VALE3",
+      "price": 58.31,
+      "previousClose": 58.4,
+      "changePct": -0.15410958904108957,
+      "asOf": "2026-12-07T21:05:45.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "TAEE3": {
+      "ticker": "TAEE3",
+      "price": 12.96,
+      "previousClose": 13.09,
+      "changePct": -0.9931245225362796,
+      "asOf": "2026-12-07T21:00:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "PETR4": {
+      "ticker": "PETR4",
+      "price": 42.18,
+      "previousClose": 41.78,
+      "changePct": 0.9573958831976987,
+      "asOf": "2026-12-07T21:05:52.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "SANB3": {
+      "ticker": "SANB3",
+      "price": 13.65,
+      "previousClose": 13.62,
+      "changePct": 0.22026431718062509,
+      "asOf": "2026-12-07T21:00:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "BBSE3": {
+      "ticker": "BBSE3",
+      "price": 35.46,
+      "previousClose": 35.6,
+      "changePct": -0.3932584269662937,
+      "asOf": "2026-12-07T21:04:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "AVAX": {
+      "ticker": "AVAX",
+      "price": 32.09,
+      "previousClose": 32.08559138357771,
+      "changePct": 0.01374017505113373,
+      "asOf": "2026-12-07T22:37:58.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
+    "DOT": {
+      "ticker": "DOT",
+      "price": 3.02,
+      "previousClose": 2.961735947339187,
+      "changePct": 1.9672264407351092,
+      "asOf": "2026-12-07T22:37:58.000Z",
+      "source": "coingecko",
+      "kind": "market"
+    },
+    "CYRE3": {
+      "ticker": "CYRE3",
+      "price": 20.32,
+      "previousClose": 20.18,
+      "changePct": 0.6937561942517373,
+      "asOf": "2026-12-07T21:05:39.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "SUZB3": {
+      "ticker": "SUZB3",
+      "price": 52.34,
+      "previousClose": 52.44,
+      "changePct": -0.19069412662088925,
+      "asOf": "2026-12-07T21:04:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "ENGI11": {
+      "ticker": "ENGI11",
+      "price": 51.12,
+      "previousClose": 51.89,
+      "changePct": -1.4839082674889248,
+      "asOf": "2026-12-07T21:04:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "CSNA3": {
+      "ticker": "CSNA3",
+      "price": 3.3,
+      "previousClose": 3.37,
+      "changePct": -2.077151335311581,
+      "asOf": "2026-12-07T21:05:40.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    },
+    "SLVR11": {
+      "ticker": "SLVR11",
+      "price": 31.59,
+      "previousClose": 32.26,
+      "changePct": -2.0768753874767456,
+      "asOf": "2026-12-07T21:15:00.000Z",
+      "source": "yahoo",
+      "kind": "market"
+    }
+  },
+  "indicators": [
+    {
+      "id": "cdi",
+      "label": "CDI",
+      "unit": "% a.a.",
+      "value": 13.65,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "selic",
+      "label": "Selic",
+      "unit": "% a.a.",
+      "value": 13.75,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "ipca12m",
+      "label": "IPCA 12m",
+      "unit": "% 12m",
+      "value": 4.63,
+      "date": "2026-10-01"
+    },
+    {
+      "id": "ipcaMes",
+      "label": "IPCA mês",
+      "unit": "% mes",
+      "value": 0.14,
+      "date": "2026-10-01"
+    },
+    {
+      "id": "usd",
+      "label": "Dólar PTAX",
+      "unit": "R$",
+      "value": 5.6706,
+      "date": "2026-12-07"
+    },
+    {
+      "id": "usdArs",
+      "label": "Dólar oficial",
+      "value": 1645,
+      "unit": "AR$",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "usdArsBlue",
+      "label": "Dólar blue",
+      "value": 1660,
+      "unit": "AR$",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "usdArsMep",
+      "label": "Dólar MEP",
+      "value": 1662.9,
+      "unit": "AR$",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "brlArs",
+      "label": "Real",
+      "value": 285.1035,
+      "unit": "AR$",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "cpiUs12m",
+      "label": "EUA",
+      "value": 3.74,
+      "unit": "% 12m",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "cpiUsMes",
+      "label": "EUA mês",
+      "value": 0.35,
+      "unit": "% mes",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "ipcAr12m",
+      "label": "Argentina",
+      "value": 33.1,
+      "unit": "% 12m",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "ipcArMes",
+      "label": "Argentina mês",
+      "value": 2.2,
+      "unit": "% mes",
+      "date": "2026-10-01"
+    }
+  ]
+}
