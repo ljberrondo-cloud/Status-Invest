@@ -1,4 +1,5 @@
 import { config, SLOW_TAG } from "@/lib/config";
+import { loadLatestSnapshot } from "@/lib/data-files";
 import type { Indicator, ProviderError } from "@/lib/types";
 import { cachedFetch, errorMessage, fetchJson } from "./http";
 import type { IndicatorProvider } from "./types";
@@ -8,11 +9,26 @@ import type { IndicatorProvider } from "./types";
  * - EE.UU.: CPI del BLS, publicado por la Reserva Federal de St. Louis (FRED, CSV sin clave).
  *   12 meses sobre la serie sin desestacionalizar (CPIAUCNS, la cifra oficial interanual) y
  *   mensual sobre la desestacionalizada (CPIAUCSL, la cifra oficial del mes).
+ *   FRED a veces rechaza o no responde a los servidores de Vercel. Como el snapshot diario (GitHub Actions)
+ *   sí la alcanza y guarda el dato, si FRED falla se usa el del último snapshot sin mostrar error: el CPI
+ *   cambia una vez por mes. Sólo se avisa si el dato guardado tiene más de 75 días.
  * - Argentina: IPC del INDEC vía ArgentinaDatos (sin clave).
  */
 
 const FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS,CPIAUCSL";
 const AR = "https://api.argentinadatos.com/v1/finanzas/indices";
+
+/** Días máximos del dato de CPI guardado (el mes de referencia sale ~2 semanas después de terminar). */
+const MAX_SAVED_DAYS = 75;
+
+/** CPI de EE.UU. del último snapshot si todavía es reciente. */
+export function savedUsCpi(saved: Indicator[], today: Date): Indicator[] {
+  const us = saved.filter((i) => i.id === "cpiUs12m" || i.id === "cpiUsMes");
+  const last = us.map((i) => i.date).sort().at(-1);
+  if (!last) return [];
+  const days = (today.getTime() - new Date(`${last}T00:00:00Z`).getTime()) / 86_400_000;
+  return days <= MAX_SAVED_DAYS ? us : [];
+}
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -63,14 +79,24 @@ export const inflationProvider: IndicatorProvider = {
     const indicators: Indicator[] = [];
     const errors: ProviderError[] = [];
     const [us, ar] = await Promise.allSettled([
-      cachedFetch(FRED, { ...opts, headers: { accept: "text/csv" } }).then((r) => r.text()),
+      cachedFetch(FRED, { ...opts, headers: { accept: "text/csv", "user-agent": "Mozilla/5.0 (compatible; carteira-dashboard/1.0)" } }).then((r) => r.text()),
       Promise.all([
         fetchJson<{ fecha: string; valor: number }[]>(`${AR}/inflacion`, opts),
         fetchJson<{ fecha: string; valor: number }[]>(`${AR}/inflacionInteranual`, opts),
       ]),
     ]);
-    if (us.status === "fulfilled") indicators.push(...parseFredCpi(us.value));
-    else errors.push({ provider: "fred", message: errorMessage(us.reason), tickers: ["Inflação EUA"] });
+    const live = us.status === "fulfilled" ? parseFredCpi(us.value) : [];
+    if (live.length) indicators.push(...live);
+    else {
+      const saved = savedUsCpi((await loadLatestSnapshot().catch(() => null))?.indicators ?? [], new Date());
+      if (saved.length) indicators.push(...saved);
+      else
+        errors.push({
+          provider: "fred",
+          message: us.status === "rejected" ? errorMessage(us.reason) : "CSV sem dados de CPI",
+          tickers: ["Inflação EUA"],
+        });
+    }
     if (ar.status === "fulfilled") indicators.push(...mapArgentina(...ar.value));
     else errors.push({ provider: "argentinadatos", message: errorMessage(ar.reason), tickers: ["Inflação Argentina"] });
     return { indicators, errors };
