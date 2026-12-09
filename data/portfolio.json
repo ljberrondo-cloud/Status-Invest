@@ -422,21 +422,6 @@
       "provider_id": "avalanche-2"
     },
     {
-      "ticker": "SELIC2031",
-      "class": "tesouro",
-      "quantity": 0.55,
-      "avg_price": 19565.09,
-      "name": "Tesouro Selic 2031",
-      "provider": "tesouro",
-      "provider_id": "Tesouro Selic;01/03/2031",
-      "accounts": {
-        "conta-1": {
-          "quantity": 0.55,
-          "invested": 10760.8
-        }
-      }
-    },
-    {
       "ticker": "CDB-BTG",
       "class": "renta_fija",
       "quantity": 1,
