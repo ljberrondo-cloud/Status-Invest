@@ -422,22 +422,6 @@
       "provider_id": "avalanche-2"
     },
     {
-      "ticker": "IPCA+2029",
-      "class": "tesouro",
-      "quantity": 20.24,
-      "avg_price": 3262.33,
-      "name": "Tesouro IPCA+ 2029",
-      "provider": "tesouro",
-      "provider_id": "Tesouro IPCA+;15/05/2029",
-      "note": "Preço médio derivado da variação informada pelo Investidor10",
-      "accounts": {
-        "conta-2": {
-          "quantity": 20.24,
-          "invested": 66029.48
-        }
-      }
-    },
-    {
       "ticker": "SELIC2031",
       "class": "tesouro",
       "quantity": 0.55,
