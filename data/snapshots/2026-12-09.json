@@ -1,11 +1,12 @@
 {
   "date": "2026-12-09",
   "generated_at": "2026-12-09T22:44:21.935Z",
-  "total": 299683.79,
-  "invested": 370479.22,
+  "total": 381435.78,
+  "invested": 436508.7,
   "day_change": 292.31,
   "by_class": {
     "fondos": 100270.38,
+    "tesouro": 81751.99,
     "fiis": 80495.26,
     "otros": 33182.36,
     "cripto": 24400.97,
@@ -390,6 +391,15 @@
       "changePct": -4.242424242424233,
       "asOf": "2026-12-09T21:05:31.000Z",
       "source": "yahoo",
+      "kind": "market"
+    },
+    "IPCA+2029": {
+      "ticker": "IPCA+2029",
+      "price": 4039.13,
+      "previousClose": 4023.08,
+      "changePct": 0.3989480696381831,
+      "asOf": "2026-12-09T12:00:00-03:00",
+      "source": "tesouro",
       "kind": "market"
     }
   },
