@@ -536,6 +536,18 @@
         }
       },
       "avg_price": 45.54
+    },
+    {
+      "ticker": "CAIXA",
+      "class": "renta_fija",
+      "quantity": 1,
+      "avg_price": 2223.62,
+      "name": "Caixa (saldo em conta)",
+      "provider": "manual",
+      "manual_value": 2223.62,
+      "manual_date": "2026-12-12",
+      "note": "Saldo disponível na conta investimento, segundo o extrato de 12/12/2026. Atualizar à mão quando mudar.",
+      "owner": "conta-1"
     }
   ]
 }

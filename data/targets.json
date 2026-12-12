@@ -50,6 +50,9 @@
     },
     "tesouro": {
       "IPCA+2029": 100
+    },
+    "renta_fija": {
+      "CAIXA": 0
     }
   }
 }
