@@ -23,7 +23,9 @@ export function parseRelatorio(sheets: Sheet[], fileName: string): { kind: "rela
   const sheet = findProventosSheet(sheets);
   if (!sheet) throw new Error('No se encontró la hoja "Proventos Recebidos"');
   const rows = sheet.rows.filter((r) => typeof r["Produto"] === "string" && /[A-Z]{4}\d{1,2}/.test(r["Produto"] as string));
-  const monthly = sheet.rows.some((r) => "Pagamento" in r);
+  // El nombre del archivo manda ("…-mensal-…" / "…-anual-…"): una hoja de proventos vacía no tiene
+  // filas de datos de donde deducir las columnas. Si el nombre no lo dice, se mira la columna Pagamento.
+  const monthly = /mensal/i.test(fileName) || (!/anual/i.test(fileName) && sheet.rows.some((r) => "Pagamento" in r));
 
   if (monthly) {
     const asMov = rows.map((r) => ({
@@ -40,15 +42,24 @@ export function parseRelatorio(sheets: Sheet[], fileName: string): { kind: "rela
 
   const year = yearFromName(fileName);
   if (!year) throw new Error("Não foi possível saber de que ano é o relatório anual (o nome do arquivo deve incluir o ano)");
-  const payments: ReceivedPayment[] = [];
+  // Varias filas del mismo activo y tipo (p. ej. una por institución) se suman: si no, al unir pagos
+  // dos filas con el mismo monto se tomarían por duplicadas.
+  const byKey = new Map<string, ReceivedPayment>();
   for (const r of rows) {
     const label = String(r["Tipo de Evento"] ?? "").trim();
     const type = classifyMovement(label);
     const amount = parseMoney(r["Valor líquido"]);
     if (!type || amount === null || amount <= 0) continue;
-    payments.push({
+    const ticker = tickerFromProduct(String(r["Produto"]));
+    const key = `${ticker}|${type}`;
+    const prev = byKey.get(key);
+    if (prev) {
+      prev.amount = Math.round((prev.amount + amount) * 100) / 100;
+      continue;
+    }
+    byKey.set(key, {
       date: `${year}-01-01`,
-      ticker: tickerFromProduct(String(r["Produto"])),
+      ticker,
       type,
       label,
       quantity: null,
@@ -57,5 +68,5 @@ export function parseRelatorio(sheets: Sheet[], fileName: string): { kind: "rela
       annual: true,
     });
   }
-  return { kind: "relatorio-anual", rowsRead: rows.length, payments };
+  return { kind: "relatorio-anual", rowsRead: rows.length, payments: [...byKey.values()] };
 }

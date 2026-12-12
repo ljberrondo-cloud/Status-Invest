@@ -21,5 +21,10 @@ describe("acceso con contraseña", () => {
     expect(safeNext("https://otro.sitio")).toBe("/");
     expect(safeNext("//otro.sitio")).toBe("/");
     expect(safeNext(null)).toBe("/");
+    // Variantes que el navegador resuelve como otro host
+    expect(safeNext("/\\evil.com/x")).toBe("/");
+    expect(safeNext("/\t/evil.com")).toBe("/");
+    expect(safeNext("/%5Cevil.com")).toBe("/%5Cevil.com"); // %5C codificado: el navegador lo trata como ruta, no como host
+    expect(safeNext("/proventos?x=1")).toBe("/proventos?x=1");
   });
 });

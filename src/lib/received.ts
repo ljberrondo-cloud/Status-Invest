@@ -1,4 +1,6 @@
+import { accountLabel } from "./accounts";
 import { nextB3BusinessDay } from "./market-hours";
+import type { Asset } from "./types";
 /**
  * Proventos efectivamente recibidos, importados del extracto de "Movimentação" de la Área do Investidor de B3.
  * Lógica pura: normalización de filas + agregados para la UI.
@@ -139,14 +141,24 @@ export function reconcileAnnual(payments: ReceivedPayment[]): ReceivedPayment[] 
   const k = (p: ReceivedPayment) => `${p.owner ?? ""}|${p.date.slice(0, 4)}|${p.ticker}|${p.type}`;
   const detailed = new Map<string, number>();
   for (const p of payments) if (!p.annual) detailed.set(k(p), (detailed.get(k(p)) ?? 0) + p.amount);
+  // Los totales anuales de una misma clave se suman antes de restar: lo detallado se descuenta una sola vez.
+  const annual = new Map<string, ReceivedPayment>();
+  for (const p of payments) {
+    if (!p.annual) continue;
+    const prev = annual.get(k(p));
+    annual.set(k(p), prev ? { ...prev, amount: prev.amount + p.amount } : p);
+  }
   const out: ReceivedPayment[] = [];
   for (const p of payments) {
     if (!p.annual) {
       out.push(p);
       continue;
     }
-    const rest = Math.round((p.amount - (detailed.get(k(p)) ?? 0)) * 100) / 100;
-    if (rest > 0.01) out.push({ ...p, amount: rest, quantity: null, unitValue: null });
+    const sum = annual.get(k(p));
+    if (!sum) continue; // ya emitido para esta clave
+    annual.delete(k(p));
+    const rest = Math.round((sum.amount - (detailed.get(k(p)) ?? 0)) * 100) / 100;
+    if (rest > 0.01) out.push({ ...sum, amount: rest, quantity: null, unitValue: null });
   }
   return out;
 }
@@ -275,6 +287,24 @@ function addMonthsKeepDay(ym: string, n: number): string {
  * último mes. Se calcula por cuenta (cada extracto llega hasta una fecha distinta) y después se suma.
  * Es una estimación por historial, no un anuncio de la empresa.
  */
+/**
+ * Qué se tiene hoy, para los previstos: "Titular|TICKER" por cada cuenta con cantidad (el titular de los
+ * proventos es el nombre visible de la cuenta) y "TICKER" para activos sin desglose por cuenta.
+ */
+export function holdingKeys(assets: Asset[]): Set<string> {
+  const out = new Set<string>();
+  for (const a of assets) {
+    if (!(a.quantity > 0)) continue;
+    const accs = Object.entries(a.accounts ?? {});
+    if (!accs.length) {
+      out.add(a.ticker);
+      continue;
+    }
+    for (const [id, v] of accs) if (v.quantity > 0) out.add(`${accountLabel(id)}|${a.ticker}`);
+  }
+  return out;
+}
+
 export function estimateUpcoming(payments: ReceivedPayment[], today: string, holding?: Set<string>): CalendarPayment[] {
   const thisMonth = today.slice(0, 7);
   const lastMonths = [1, 2, 3].map((i) => addMonthsKeepDay(thisMonth, -i));
@@ -294,7 +324,8 @@ export function estimateUpcoming(payments: ReceivedPayment[], today: string, hol
   const end = `${addMonthsKeepDay(thisMonth, 1)}-31`;
   for (const [key, months] of byTicker) {
     const ticker = key.slice(key.indexOf("|") + 1);
-    if (holding && !holding.has(ticker)) continue;
+    // Por cuenta: si esa cuenta ya no lo tiene, no se proyecta (aunque otra cuenta sí lo tenga).
+    if (holding && !holding.has(key) && !holding.has(ticker)) continue;
     if (!lastMonths.every((m) => months.has(m))) continue;
     const ref = months.get(thisMonth) ?? months.get(lastMonths[0])!;
     const day = Number(ref.lastDate.slice(8, 10));

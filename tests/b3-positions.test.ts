@@ -91,3 +91,38 @@ describe("aplicar posiciones por cuenta", () => {
     expect(changes.filter((c) => c.added).map((c) => c.ticker)).toEqual(["ITSA4", "SELIC2031"]);
   });
 });
+
+describe("aplicar posiciones: casos borde (review)", () => {
+  it("Tesouro encontrado por provider_id con otro ticker no se marca como vendido", () => {
+    const pf: Portfolio = {
+      positions_as_of: { "conta-1": "2026-10-31" },
+      assets: [{ ticker: "PRE-JS2031", class: "tesouro", provider: "tesouro", provider_id: "Tesouro Prefixado com Juros Semestrais;01/01/2031", quantity: 2, accounts: { "conta-1": { quantity: 2, invested: 2000 } } }],
+    };
+    const { portfolio } = applyPositionFiles(pf, [
+      { account: "conta-1", asOf: "2026-11-30", trades: [], positions: [{ ticker: "PREFIXADO-JS2031", class: "tesouro", quantity: 3, tesouroId: "Tesouro Prefixado com Juros Semestrais;01/01/2031", invested: 3100 }] },
+    ]);
+    const t = portfolio.assets.find((a) => a.ticker === "PRE-JS2031")!;
+    expect(t.quantity).toBe(3);
+    expect(t.accounts).toEqual({ "conta-1": { quantity: 3, invested: 3100 } });
+  });
+
+  it("el precio medio del Tesouro se recalcula aunque otra cuenta haya vendido todo", () => {
+    const pf: Portfolio = {
+      positions_as_of: { "conta-1": "2026-10-31", "conta-2": "2026-10-31" },
+      assets: [{ ticker: "IPCA+2029", class: "tesouro", provider: "tesouro", provider_id: "Tesouro IPCA+;15/05/2029", quantity: 10, avg_price: 3000, accounts: { "conta-1": { quantity: 0 }, "conta-2": { quantity: 10, invested: 30000 } } }],
+    };
+    const { portfolio } = applyPositionFiles(pf, [
+      { account: "conta-2", asOf: "2026-11-30", trades: [], positions: [{ ticker: "IPCA+2029", class: "tesouro", quantity: 12, tesouroId: "Tesouro IPCA+;15/05/2029", invested: 37200 }] },
+    ]);
+    expect(portfolio.assets[0].avg_price).toBe(3100);
+  });
+
+  it("la cantidad cargada a mano sin cuentas no se pierde con el primer relatório", () => {
+    const pf: Portfolio = { assets: [{ ticker: "PETR4", class: "acciones", quantity: 300, avg_price: 30 }] };
+    const { portfolio, changes } = applyPositionFiles(pf, [{ account: "conta-1", asOf: "2026-11-30", trades: [], positions: [{ ticker: "PETR4", class: "acciones", quantity: 200 }] }]);
+    const a = portfolio.assets[0];
+    expect(a.quantity).toBe(300);
+    expect(a.accounts).toEqual({ "conta-1": { quantity: 200 }, "sin-asignar": { quantity: 100 } });
+    expect(changes).toEqual([]);
+  });
+});

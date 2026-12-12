@@ -1,7 +1,7 @@
 import { connection, type NextRequest } from "next/server";
 import { loadPortfolio, loadReceived } from "@/lib/data-files";
 import { isoDateSP } from "@/lib/dates";
-import { estimateUpcoming, ownersOf, summarizeReceived, type CalendarPayment } from "@/lib/received";
+import { estimateUpcoming, holdingKeys, ownersOf, summarizeReceived, type CalendarPayment } from "@/lib/received";
 
 /** Proventos recibidos (importados del extracto de B3) y sus agregados. ?owner=Nombre filtra por titular. */
 export async function GET(req: NextRequest) {
@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
   const today = isoDateSP();
   // Calendario: pagos con fecha (los totales anuales no tienen día) y previstos de lo que todavía tienen.
   const holding = await loadPortfolio()
-    .then((pf) => new Set(pf.assets.filter((a) => a.quantity > 0).map((a) => a.ticker)))
+    .then((pf) => holdingKeys(pf.assets))
     .catch(() => undefined);
   const calendar: CalendarPayment[] = payments
     .filter((p) => !p.annual)
