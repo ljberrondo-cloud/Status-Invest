@@ -1,0 +1,54 @@
+{
+  "source": "extrato-conta-investimento",
+  "period": {
+    "from": "2026-11-25",
+    "to": "2026-12-11"
+  },
+  "rows_read": 4,
+  "payments": [
+    {
+      "date": "2026-12-11",
+      "ticker": "HABT11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 42,
+      "unitValue": 0.95,
+      "amount": 39.9,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 2"
+    },
+    {
+      "date": "2026-12-11",
+      "ticker": "KNCR11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 19,
+      "unitValue": 1.0,
+      "amount": 19.0,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 2"
+    },
+    {
+      "date": "2026-11-25",
+      "ticker": "BTLG11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 21,
+      "unitValue": 0.81,
+      "amount": 17.01,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 2"
+    },
+    {
+      "date": "2026-11-25",
+      "ticker": "XPML11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 86,
+      "unitValue": 0.8,
+      "amount": 68.8,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 2"
+    }
+  ]
+}
