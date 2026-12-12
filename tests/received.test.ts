@@ -201,3 +201,37 @@ describe("proventos previstos por cuenta", () => {
     expect(estimateUpcoming(ps, "2026-11-20")).toEqual([{ date: "2026-12-16", ticker: "HFOF11", type: "rendimento", amount: 83, estimated: true }]);
   });
 });
+
+import { holdingKeys } from "@/lib/received";
+describe("previstos: una cuenta que vendió no se proyecta (review)", () => {
+  const pay = (date: string, amount: number, owner: string): ReceivedPayment => ({ date, ticker: "MXRF11", type: "rendimento", label: "", quantity: 1, unitValue: amount, amount, owner });
+  it("sólo proyecta la cuenta que todavía tiene el activo", () => {
+    const ps = ["08", "09", "10"].flatMap((m) => [pay(`2026-${m}-14`, 10, "Conta 1"), pay(`2026-${m}-14`, 20, "Conta 2")]);
+    const holding = holdingKeys([
+      { ticker: "MXRF11", class: "fiis", quantity: 500, accounts: { "conta-1": { quantity: 0 }, "conta-2": { quantity: 500 } } },
+      { ticker: "BTC", class: "cripto", quantity: 0.1 },
+    ]);
+    expect([...holding]).toEqual(["Conta 2|MXRF11", "BTC"]);
+    expect(estimateUpcoming(ps, "2026-11-20", holding).map((p) => [p.date, p.amount])).toEqual([["2026-12-14", 20]]);
+  });
+});
+
+describe("relatórios: casos borde (review)", () => {
+  it("mensual sin proventos en el mes sigue siendo mensual (por el nombre del archivo)", () => {
+    const r = parseRelatorio([{ name: "Proventos Recebidos", rows: [] }], "relatorio-consolidado-mensal-2026-novembro.xlsx");
+    expect(r.kind).toBe("relatorio-mensal");
+    expect(r.payments).toEqual([]);
+  });
+
+  it("anual con dos filas iguales (dos instituciones) se suma y lo detallado se descuenta una sola vez", () => {
+    const r = parseRelatorio(
+      [{ name: "Proventos Recebidos", rows: [{ Produto: "HGLG11", "Tipo de Evento": "Rendimento", "Valor líquido": 100 }, { Produto: "HGLG11", "Tipo de Evento": "Rendimento", "Valor líquido": 100 }] }],
+      "relatorio-consolidado-anual-2025.xlsx",
+    );
+    expect(r.payments.map((p) => p.amount)).toEqual([200]);
+    const a = (amount: number) => ({ date: "2025-01-01", ticker: "HGLG11", type: "rendimento" as const, label: "", quantity: null, unitValue: null, amount, annual: true, owner: "Yo" });
+    const det = { date: "2025-06-15", ticker: "HGLG11", type: "rendimento" as const, label: "", quantity: 1, unitValue: 60, amount: 60, owner: "Yo" };
+    const out = reconcileAnnual([a(100), a(50), det]);
+    expect(out.reduce((s, p) => s + p.amount, 0)).toBe(150);
+  });
+});

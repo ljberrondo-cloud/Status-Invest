@@ -7,6 +7,7 @@
  * Cripto, previdencia, FGTS y CDB no están en B3: siguen siendo manuales.
  */
 import type { Sheet } from "./b3-xlsx";
+import { UNASSIGNED } from "./by-account";
 import { brToIso } from "./dates";
 import type { Asset, AssetClass, Portfolio } from "./types";
 
@@ -179,7 +180,6 @@ export function applyPositionFiles(portfolio: Portfolio, files: PositionFile[]):
     const seen = new Set<string>();
 
     for (const pos of f.positions) {
-      seen.add(pos.ticker);
       let a = p.assets.find((x) => x.ticker === pos.ticker || (pos.tesouroId && x.provider_id === pos.tesouroId));
       if (!a) {
         a = { ticker: pos.ticker, name: pos.name, class: pos.class, quantity: 0, accounts: {} };
@@ -187,15 +187,29 @@ export function applyPositionFiles(portfolio: Portfolio, files: PositionFile[]):
         p.assets.push(a);
         changes.push({ account: f.account, asOf: f.asOf, ticker: a.ticker, before: 0, after: pos.quantity, added: true });
       }
+      // El activo de la cartera puede tener otro ticker (Tesouro encontrado por provider_id).
+      seen.add(a.ticker);
+      // Cantidad cargada a mano, sin desglose por cuenta: se conserva como "sin asignar" (o en su
+      // owner) para no perder lo que tienen las cuentas que todavía no informaron.
+      if (!Object.keys(a.accounts ?? {}).length && a.quantity > 0) {
+        a.accounts = { [a.owner ?? UNASSIGNED]: { quantity: a.quantity } };
+      }
       a.accounts ??= {};
       const before = total(a);
       const prevAcc = a.accounts[f.account]?.quantity ?? 0;
+      // Lo que informa esta cuenta sale de lo "sin asignar" (si existe).
+      const loose = a.accounts[UNASSIGNED];
+      if (loose && !a.accounts[f.account] && f.account !== UNASSIGNED) {
+        const left = round(loose.quantity - pos.quantity);
+        if (left > 0) a.accounts[UNASSIGNED] = { ...loose, quantity: left };
+        else delete a.accounts[UNASSIGNED];
+      }
       const avgBefore = a.avg_price;
 
       // Precio medio: compras del mes de esta cuenta (las ventas no lo cambian). Las compras de antes
       // de la última fecha aplicada ya están en los datos de partida y no se vuelven a contar.
       const tr = f.trades.find((t) => t.ticker === a!.ticker && (!asOf[f.account] || !t.from || t.from > asOf[f.account]));
-      const after = before - prevAcc + pos.quantity;
+      const after = total(a) - prevAcc + pos.quantity;
       if (pos.class !== "tesouro" && tr && tr.buyQty > 0 && tr.buyAvg > 0) {
         const oldUnits = Math.max(0, after - tr.buyQty);
         a.avg_price = round((oldUnits * (a.avg_price ?? tr.buyAvg) + tr.buyQty * tr.buyAvg) / (oldUnits + tr.buyQty), 4);
@@ -205,7 +219,8 @@ export function applyPositionFiles(portfolio: Portfolio, files: PositionFile[]):
       a.quantity = round(total(a));
       // Tesouro: precio medio = invertido total ÷ cantidad total (si todas las cuentas informan invertido).
       if (pos.class === "tesouro") {
-        const accs = Object.values(a.accounts);
+        // Las cuentas que vendieron todo (cantidad 0) no aportan costo.
+        const accs = Object.values(a.accounts).filter((x) => x.quantity > 0);
         if (accs.every((x) => x.invested !== undefined) && a.quantity > 0) a.avg_price = round(accs.reduce((s, x) => s + (x.invested ?? 0), 0) / a.quantity, 2);
       }
       if (before !== a.quantity || avgBefore !== a.avg_price) {

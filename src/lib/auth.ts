@@ -27,5 +27,13 @@ export function safeEqual(a: string, b: string): boolean {
 
 /** Sólo rutas internas, para no redirigir a otro sitio después del login. */
 export function safeNext(next: string | null | undefined): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  if (!next || !next.startsWith("/")) return "/";
+  // "//x" y "/\x" los navegadores (y new URL) los leen como otro host; los caracteres de control se eliminan al parsear.
+  if (/[\\\u0000-\u001f\u007f]/.test(next) || next.startsWith("//")) return "/";
+  try {
+    const base = "http://local.invalid";
+    return new URL(next, base).origin === base ? next : "/";
+  } catch {
+    return "/";
+  }
 }
