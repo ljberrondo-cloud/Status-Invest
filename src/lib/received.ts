@@ -64,8 +64,9 @@ export function parseMoney(v: unknown): number | null {
   if (typeof v !== "string") return null;
   const s = v.replace(/R\$\s?/g, "").trim();
   if (!s || s === "-") return null;
-  // Formato brasileño: 1.234,56
-  const n = s.includes(",") ? Number(s.replace(/\./g, "").replace(",", ".")) : Number(s);
+  // Formato brasileño: 1.234,56. Sin coma, "1.000" o "12.345.678" son miles (en B3 el punto nunca es decimal).
+  const thousands = /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s);
+  const n = s.includes(",") || thousands ? Number(s.replace(/\./g, "").replace(",", ".")) : Number(s);
   return Number.isFinite(n) ? n : null;
 }
 

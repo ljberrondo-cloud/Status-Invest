@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { AUTH_COOKIE, AUTH_MAX_AGE, authPassword, authToken, safeEqual, safeNext } from "@/lib/auth";
+import { AUTH_COOKIE, AUTH_MAX_AGE, authPassword, authToken, safeEqual, safeNext, sessionToken } from "@/lib/auth";
+import { clientIp, loginLimiter } from "@/lib/rate-limit";
 
 /**
  * Ingreso con la contraseña compartida. Acepta el formulario nativo de /login (responde con redirección
@@ -27,21 +28,31 @@ export async function POST(req: NextRequest) {
   }
 
   const password = authPassword();
+  const ip = clientIp(req.headers);
+  const back = (erro: string) => {
+    const url = new URL("/login", req.url);
+    url.searchParams.set("next", next);
+    url.searchParams.set("erro", erro);
+    return NextResponse.redirect(url, 303);
+  };
+  // Se cuenta antes de comprobar: muchos intentos en paralelo también chocan con el límite.
+  const wait = password ? loginLimiter.attempt(ip) : 0;
+  if (wait) {
+    if (isForm) return back("limite");
+    return NextResponse.json({ ok: false, error: "Muitas tentativas. Tente de novo mais tarde." }, { status: 429, headers: { "retry-after": String(wait) } });
+  }
   const ok = !password || safeEqual(...(await Promise.all([authToken(given), authToken(password)])));
   if (!ok) {
+    loginLimiter.fail();
     await new Promise((r) => setTimeout(r, 600)); // frena intentos repetidos
-    if (isForm) {
-      const url = new URL("/login", req.url);
-      url.searchParams.set("next", next);
-      url.searchParams.set("erro", "1");
-      return NextResponse.redirect(url, 303);
-    }
+    if (isForm) return back("1");
     return NextResponse.json({ ok: false, error: "Senha incorreta" }, { status: 401 });
   }
+  loginLimiter.succeed(ip);
 
   const res = isForm ? NextResponse.redirect(new URL(next, req.url), 303) : NextResponse.json({ ok: true, next });
   if (password) {
-    res.cookies.set(AUTH_COOKIE, await authToken(password), {
+    res.cookies.set(AUTH_COOKIE, await sessionToken(password), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

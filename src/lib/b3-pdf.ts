@@ -88,7 +88,8 @@ export function parseB3PdfPages(pages: PdfItem[][]): Record<string, string>[] {
           "Movimentação": mov,
           Produto: cell(c.produto, c.instituicao),
           "Instituição": cell(c.instituicao, c.quantidade - 25),
-          Quantidade: qtd.replace(/\./g, "").replace(",", "."),
+          // Formato brasileño tal cual (como precio y valor): parseMoney lo interpreta.
+          Quantidade: qtd,
           "Preço unitário": preco,
           "Valor da Operação": valor,
         });

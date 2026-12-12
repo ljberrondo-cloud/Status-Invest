@@ -15,7 +15,8 @@ export default function Login() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     setNext(q.get("next") ?? "/");
-    if (q.get("erro")) setError("Senha incorreta");
+    const erro = q.get("erro");
+    if (erro) setError(erro === "limite" ? "Muitas tentativas. Espere alguns minutos e tente de novo." : "Senha incorreta");
     // Al volver con el botón "atrás" del navegador, la página puede quedar en "Entrando…".
     const show = () => setBusy(false);
     window.addEventListener("pageshow", show);

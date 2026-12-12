@@ -10,11 +10,34 @@ export function authPassword(): string | undefined {
   return process.env.APP_PASSWORD?.trim() || undefined;
 }
 
-export async function authToken(password: string): Promise<string> {
+async function hmacHex(password: string, message: string): Promise<string> {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey("raw", enc.encode(password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode("cartera-de-inversiones/v1"));
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Huella fija de una contraseña: sirve para comparar la que se escribió con APP_PASSWORD. */
+export function authToken(password: string): Promise<string> {
+  return hmacHex(password, "cartera-de-inversiones/v1");
+}
+
+/**
+ * Cookie de sesión: "<emitida en segundos>.<HMAC>". Lleva la fecha firmada, así el servidor rechaza
+ * las vencidas (no sólo el navegador) y cada ingreso da un valor distinto.
+ */
+export async function sessionToken(password: string, nowMs = Date.now()): Promise<string> {
+  const issued = Math.floor(nowMs / 1000);
+  return `${issued}.${await hmacHex(password, `cartera-de-inversiones/v2|${issued}`)}`;
+}
+
+export async function verifySession(cookie: string | undefined, password: string, nowMs = Date.now()): Promise<boolean> {
+  const m = cookie?.match(/^(\d{1,12})\.([0-9a-f]{64})$/);
+  if (!m) return false;
+  const issued = Number(m[1]);
+  const age = nowMs / 1000 - issued;
+  if (age < -300 || age > AUTH_MAX_AGE) return false; // vencida, o con fecha futura (tolera 5 min de reloj)
+  return safeEqual(m[2], await hmacHex(password, `cartera-de-inversiones/v2|${issued}`));
 }
 
 /** Comparación en tiempo constante (no revela cuántos caracteres coinciden). */
