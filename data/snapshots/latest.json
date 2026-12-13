@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-12",
-  "generated_at": "2026-12-12T22:40:26.178Z",
-  "total": 365179.04,
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T22:40:50.954Z",
+  "total": 365171.72,
   "invested": 424323.21,
-  "day_change": 209.24,
+  "day_change": -218.63,
   "by_class": {
     "fondos": 100270.38,
     "tesouro": 81903.59,
     "fiis": 79704.56,
     "otros": 33182.36,
     "etfs": 23982.3,
-    "cripto": 23667.62,
+    "cripto": 23660.3,
     "acciones": 20244.61,
     "renta_fija": 2223.62
   },
@@ -107,19 +107,10 @@
     },
     "ETH": {
       "ticker": "ETH",
-      "price": 8440.38,
-      "previousClose": 8294.372376626721,
-      "changePct": 1.7603215378263286,
-      "asOf": "2026-12-12T22:39:46.000Z",
-      "source": "coingecko",
-      "kind": "market"
-    },
-    "BTC": {
-      "ticker": "BTC",
-      "price": 276134,
-      "previousClose": 268489.8531745897,
-      "changePct": 2.8470896516299873,
-      "asOf": "2026-12-12T22:39:46.000Z",
+      "price": 8460.08,
+      "previousClose": 8439.933649104527,
+      "changePct": 0.2387027165504997,
+      "asOf": "2026-12-13T22:40:32.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -130,6 +121,15 @@
       "changePct": 0.05397139516056694,
       "asOf": "2026-12-11T20:54:30.000Z",
       "source": "yahoo",
+      "kind": "market"
+    },
+    "BTC": {
+      "ticker": "BTC",
+      "price": 274587,
+      "previousClose": 276104.27932279906,
+      "changePct": -0.5495312591751516,
+      "asOf": "2026-12-13T22:40:32.000Z",
+      "source": "coingecko",
       "kind": "market"
     },
     "QQQI11": {
@@ -143,10 +143,10 @@
     },
     "SOL": {
       "ticker": "SOL",
-      "price": 331.12,
-      "previousClose": 327.6324619134485,
-      "changePct": 1.064466587402098,
-      "asOf": "2026-12-12T22:39:57.000Z",
+      "price": 330.59,
+      "previousClose": 331.1045143429407,
+      "changePct": -0.15539333372175515,
+      "asOf": "2026-12-13T22:40:32.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -224,10 +224,10 @@
     },
     "DOGE": {
       "ticker": "DOGE",
-      "price": 0.274322,
-      "previousClose": 0.2708493256972503,
-      "changePct": 1.2821424952083527,
-      "asOf": "2026-12-12T22:39:46.000Z",
+      "price": 0.274488,
+      "previousClose": 0.2742352484111466,
+      "changePct": 0.092165974402566,
+      "asOf": "2026-12-13T22:40:32.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -342,18 +342,18 @@
     "AVAX": {
       "ticker": "AVAX",
       "price": 33.03,
-      "previousClose": 32.50876913323207,
-      "changePct": 1.6033546660340885,
-      "asOf": "2026-12-12T22:39:36.000Z",
+      "previousClose": 33.03731291798495,
+      "changePct": -0.022135329235468817,
+      "asOf": "2026-12-13T22:40:32.000Z",
       "source": "coingecko",
       "kind": "market"
     },
     "DOT": {
       "ticker": "DOT",
-      "price": 3.1,
-      "previousClose": 3.095144519359269,
-      "changePct": 0.15687411719749808,
-      "asOf": "2026-12-12T22:39:36.000Z",
+      "price": 3.19,
+      "previousClose": 3.095785663676455,
+      "changePct": 3.043309407010418,
+      "asOf": "2026-12-13T22:40:32.000Z",
       "source": "coingecko",
       "kind": "market"
     },
@@ -416,21 +416,21 @@
       "label": "Dólar blue",
       "value": 1680,
       "unit": "AR$",
-      "date": "2026-12-12"
+      "date": "2026-12-13"
     },
     {
       "id": "usdArsMep",
       "label": "Dólar MEP",
       "value": 1665.4,
       "unit": "AR$",
-      "date": "2026-12-12"
+      "date": "2026-12-13"
     },
     {
       "id": "brlArs",
       "label": "Real",
       "value": 283.7592,
       "unit": "AR$",
-      "date": "2026-12-12"
+      "date": "2026-12-13"
     },
     {
       "id": "cpiUs12m",
