@@ -460,16 +460,16 @@
   },
   {
     "date": "2026-12-16",
-    "total": 362580.53,
+    "total": 363121.59,
     "invested": 424323.21,
     "by_class": {
       "fondos": 100270.38,
-      "tesouro": 81974.23,
-      "fiis": 79219.44,
+      "tesouro": 82043.24,
+      "fiis": 79141,
       "otros": 33182.36,
-      "etfs": 23533.54,
-      "cripto": 22284.88,
-      "acciones": 19892.08,
+      "etfs": 23707.59,
+      "cripto": 22527.76,
+      "acciones": 20025.63,
       "renta_fija": 2223.62
     }
   }
