@@ -440,15 +440,15 @@
     {
       "ticker": "IPCA+-JS2035",
       "class": "tesouro",
-      "quantity": 3.07,
-      "avg_price": 4406.9935,
+      "quantity": 3,
+      "avg_price": 4509.8233,
       "name": "Tesouro IPCA+ com Juros Semestrais 2035",
       "provider": "tesouro",
       "provider_id": "Tesouro IPCA+ com Juros Semestrais;15/05/2035",
-      "note": "Compra de 15/12/2026 por R$ 13.529,47 (extrato). Quantidade estimada pelo PU oficial do dia; confirmar com a posição.",
+      "note": "Compra de 15/12/2026: 3 títulos por R$ 13.529,47 (extrato BTG).",
       "accounts": {
         "conta-1": {
-          "quantity": 3.07,
+          "quantity": 3,
           "invested": 13529.47
         }
       }
