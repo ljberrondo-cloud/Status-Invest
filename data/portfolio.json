@@ -438,6 +438,22 @@
       }
     },
     {
+      "ticker": "IPCA+-JS2035",
+      "class": "tesouro",
+      "quantity": 3.07,
+      "avg_price": 4406.9935,
+      "name": "Tesouro IPCA+ com Juros Semestrais 2035",
+      "provider": "tesouro",
+      "provider_id": "Tesouro IPCA+ com Juros Semestrais;15/05/2035",
+      "note": "Compra de 15/12/2026 por R$ 13.529,47 (extrato). Quantidade estimada pelo PU oficial do dia; confirmar com a posição.",
+      "accounts": {
+        "conta-1": {
+          "quantity": 3.07,
+          "invested": 13529.47
+        }
+      }
+    },
+    {
       "ticker": "PREVIDENCIA",
       "class": "fondos",
       "quantity": 28615.4262697,
@@ -541,12 +557,12 @@
       "ticker": "CAIXA",
       "class": "renta_fija",
       "quantity": 1,
-      "avg_price": 2223.62,
+      "avg_price": 2477.69,
       "name": "Caixa (saldo em conta)",
       "provider": "manual",
-      "manual_value": 2223.62,
-      "manual_date": "2026-12-12",
-      "note": "Saldo disponível na conta investimento, segundo o extrato de 12/12/2026. Atualizar à mão quando mudar.",
+      "manual_value": 2477.69,
+      "manual_date": "2026-12-18",
+      "note": "Saldo disponível na conta investimento, segundo o extrato de 18/12/2026. Atualizar à mão quando mudar.",
       "owner": "conta-1"
     }
   ]

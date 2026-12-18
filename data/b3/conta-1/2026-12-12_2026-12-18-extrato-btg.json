@@ -1,0 +1,98 @@
+{
+  "source": "extrato-conta-investimento",
+  "period": {
+    "from": "2026-12-12",
+    "to": "2026-12-18"
+  },
+  "rows_read": 8,
+  "payments": [
+    {
+      "date": "2026-12-16",
+      "ticker": "VBBR3",
+      "type": "jcp",
+      "label": "Juros Sobre Capital Próprio",
+      "quantity": 42,
+      "unitValue": null,
+      "amount": 19.47,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "VIVT3",
+      "type": "jcp",
+      "label": "Juros Sobre Capital Próprio (à vista + aluguel)",
+      "quantity": null,
+      "unitValue": null,
+      "amount": 3.3,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "VIVT3",
+      "type": "jcp",
+      "label": "Ajuste de Juros Sobre Capital Próprio",
+      "quantity": null,
+      "unitValue": null,
+      "amount": 1.04,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "HFOF11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 919,
+      "unitValue": 0.06,
+      "amount": 55.14,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "MXRF11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 1054,
+      "unitValue": 0.095,
+      "amount": 100.13,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "VILG11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 98,
+      "unitValue": 0.82,
+      "amount": 80.36,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "HGLG11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 17,
+      "unitValue": 1.17,
+      "amount": 19.89,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "TGAR11",
+      "type": "rendimento",
+      "label": "Rendimento",
+      "quantity": 127,
+      "unitValue": 0.48,
+      "amount": 60.96,
+      "institution": "BANCO BTG PACTUAL S/A.",
+      "owner": "Conta 1"
+    }
+  ]
+}
