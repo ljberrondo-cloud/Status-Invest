@@ -11,8 +11,8 @@
       "ticker": "VBBR3",
       "type": "jcp",
       "label": "Juros Sobre Capital Próprio",
-      "quantity": 42,
-      "unitValue": null,
+      "quantity": 30,
+      "unitValue": 0.649,
       "amount": 19.47,
       "institution": "BANCO BTG PACTUAL S/A.",
       "owner": "Conta 1"

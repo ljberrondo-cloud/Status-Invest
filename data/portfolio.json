@@ -1,7 +1,7 @@
 {
   "base_currency": "BRL",
   "positions_as_of": {
-    "conta-1": "2026-12-03",
+    "conta-1": "2026-12-17",
     "conta-2": "2026-11-19"
   },
   "assets": [
@@ -24,24 +24,24 @@
     {
       "ticker": "RANI3",
       "class": "acciones",
-      "quantity": 189,
-      "avg_price": 8.23,
+      "quantity": 200,
+      "avg_price": 8.2064,
       "accounts": {
         "conta-1": {
-          "quantity": 189,
-          "invested": 1555.47
+          "quantity": 200,
+          "invested": 1641.27
         }
       }
     },
     {
       "ticker": "VIVT3",
       "class": "acciones",
-      "quantity": 45,
-      "avg_price": 29.9018,
+      "quantity": 47,
+      "avg_price": 30.1268,
       "accounts": {
         "conta-1": {
-          "quantity": 43,
-          "invested": 1285.7
+          "quantity": 45,
+          "invested": 1356.08
         },
         "conta-2": {
           "quantity": 2,
@@ -80,12 +80,12 @@
     {
       "ticker": "TAEE3",
       "class": "acciones",
-      "quantity": 98,
-      "avg_price": 12.71,
+      "quantity": 100,
+      "avg_price": 12.7234,
       "accounts": {
         "conta-1": {
-          "quantity": 98,
-          "invested": 1245.58
+          "quantity": 100,
+          "invested": 1272.34
         }
       }
     },
@@ -216,12 +216,12 @@
     {
       "ticker": "HFOF11",
       "class": "fiis",
-      "quantity": 1431,
-      "avg_price": 5.8024,
+      "quantity": 1441,
+      "avg_price": 5.7991,
       "accounts": {
         "conta-1": {
-          "quantity": 919,
-          "invested": 5210.73
+          "quantity": 929,
+          "invested": 5264.06
         },
         "conta-2": {
           "quantity": 512,
@@ -232,12 +232,12 @@
     {
       "ticker": "HABT11",
       "class": "fiis",
-      "quantity": 147,
-      "avg_price": 76.3171,
+      "quantity": 148,
+      "avg_price": 76.2064,
       "accounts": {
         "conta-1": {
-          "quantity": 105,
-          "invested": 7940.1
+          "quantity": 106,
+          "invested": 8000.02
         },
         "conta-2": {
           "quantity": 42,
@@ -248,12 +248,12 @@
     {
       "ticker": "KNCR11",
       "class": "fiis",
-      "quantity": 123,
-      "avg_price": 103.4376,
+      "quantity": 124,
+      "avg_price": 103.4267,
       "accounts": {
         "conta-1": {
-          "quantity": 104,
-          "invested": 10721.36
+          "quantity": 105,
+          "invested": 10823.45
         },
         "conta-2": {
           "quantity": 19,
@@ -264,12 +264,12 @@
     {
       "ticker": "MXRF11",
       "class": "fiis",
-      "quantity": 1054,
-      "avg_price": 9.62,
+      "quantity": 1065,
+      "avg_price": 9.6089,
       "accounts": {
         "conta-1": {
-          "quantity": 1054,
-          "invested": 10139.48
+          "quantity": 1065,
+          "invested": 10233.53
         }
       }
     },
@@ -292,12 +292,12 @@
     {
       "ticker": "TGAR11",
       "class": "fiis",
-      "quantity": 127,
-      "avg_price": 91.19,
+      "quantity": 129,
+      "avg_price": 90.2319,
       "accounts": {
         "conta-1": {
-          "quantity": 127,
-          "invested": 11581.13
+          "quantity": 129,
+          "invested": 11639.91
         }
       }
     },
